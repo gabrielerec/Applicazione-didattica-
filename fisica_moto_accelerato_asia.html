@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fisica: Il Moto Rettilineo Uniformemente Accelerato (MRUA)</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f8;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #dbeafe;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --border: #cbd5e1;
+      --ok: #166534;
+      --ok-bg: #dcfce7;
+      --err: #991b1b;
+      --err-bg: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Verdana", "Segoe UI", Tahoma, Geneva, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      letter-spacing: 0.02em;
+      font-size: 17px;
+      padding-bottom: 70px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 28px 20px;
+      border-bottom: 4px solid #0f172a;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      opacity: 0.9;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.95;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 18px;
+    }
+
+    /* Navigazione */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .nav-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .nav-btn.active {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Schede di studio */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid var(--surface-alt);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    /* Codifica cromatica dei simboli fisici */
+    .sym-a {
+      color: #b45309;
+      background: #fef3c7;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+    .sym-v {
+      color: #1d4ed8;
+      background: #dbeafe;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+    .sym-t {
+      color: #0f766e;
+      background: #ccfbf1;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+    .sym-s {
+      color: #6d28d9;
+      background: #ede9fe;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    /* Box Formula Visiva */
+    .formula-box {
+      background: #f8fafc;
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0;
+      text-align: center;
+    }
+
+    .formula-math {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .formula-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* Contenitore illustrazioni SVG */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 18px 0;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Esempio guidato a passi */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .step-item {
+      background: var(--surface-alt);
+      border-left: 5px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .step-item.step-warn {
+      border-left-color: var(--warn);
+      background: #fffbeb;
+    }
+
+    .step-num {
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Tabella riassuntiva */
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+    }
+
+    table.clean-table th,
+    table.clean-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    table.clean-table th {
+      background: var(--primary-dark);
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    /* Simulatore interattivo */
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      background: var(--surface-alt);
+      padding: 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slider-group label {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .slider-group input[type="range"] {
+      width: 100%;
+      height: 10px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .sim-readout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .readout-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .readout-val {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Calcolatore guidato / Aiuto formule */
+    .helper-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .input-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface-alt);
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .input-box label {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .input-box input {
+      padding: 10px;
+      font-size: 1.05rem;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+
+    /* Pulsanti */
+    .btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Verifica */
+    .quiz-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .opt-label:hover {
+      background: var(--surface-alt);
+    }
+
+    .opt-label input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+    }
+
+    .opt-label.correct {
+      background: var(--ok-bg);
+      border-color: #22c55e;
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .opt-label.wrong {
+      background: var(--err-bg);
+      border-color: #ef4444;
+      color: var(--err);
+    }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border-left: 5px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.96rem;
+    }
+
+    .score-box {
+      background: var(--surface);
+      border: 3px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-top: 22px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Fisica • 2° Liceo Scientifico</div>
+    <h1>Il Moto Rettilineo Uniformemente Accelerato (MRUA)</h1>
+    <p>Guida visiva passo-passo, laboratorio interattivo ed esercizi guidati per Asia</p>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="nav-bar">
+    <button class="nav-btn active" onclick="showTab('teoria', this)">1. Capire con le Immagini</button>
+    <button class="nav-btn" onclick="showTab('formule', this)">2. Formule e Esempi Guidati</button>
+    <button class="nav-btn" onclick="showTab('laboratorio', this)">3. Laboratorio Visivo</button>
+    <button class="nav-btn" onclick="showTab('verifica', this)">4. Verifica di Autovalutazione</button>
+  </nav>
+
+  <!-- ==================== SEZIONE 1: TEORIA VISIVA ==================== -->
+  <section id="tab-teoria">
+
+    <!-- LEGENDA COLORI -->
+    <div class="card" style="background: #f8fafc;">
+      <div class="card-header">
+        <h2 class="card-title">Codice Colori delle Grandezze</h2>
+        <span class="badge">Per non confondere i simboli</span>
+      </div>
+      <p style="margin-bottom: 12px;">In tutta questa scheda, ogni grandezza fisica ha sempre lo stesso colore:</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <span class="legend-item"><span class="sym-a">a</span> = Accelerazione (m/s²)</span>
+        <span class="legend-item"><span class="sym-v">v</span> = Velocità (m/s)</span>
+        <span class="legend-item"><span class="sym-t">t</span> = Tempo (s)</span>
+        <span class="legend-item"><span class="sym-s">s</span> = Spazio percorso (m)</span>
+      </div>
+    </div>
+
+    <!-- 1. CHE COS'È L'ACCELERAZIONE -->
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">1. Che cos'è l'accelerazione?</h2>
+        <span class="badge">Idea chiave</span>
+      </div>
+      <p>
+        Nel moto rettilineo uniforme la velocità resta sempre uguale. Nel <strong>moto rettilineo uniformemente accelerato (MRUA)</strong>, invece, il corpo si muove lungo una linea retta e la sua <span class="sym-v">velocità</span> cambia sempre della <strong>stessa quantità</strong> ogni secondo.
+      </p>
+      <p style="margin-top: 10px;">
+        L'<span class="sym-a">accelerazione</span> misura proprio <strong>di quanto aumenta (o diminuisce) la velocità in 1 secondo</strong>.
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg">
+          <!-- Linea strada -->
+          <line x1="40" y1="130" x2="720" y2="130" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- Punto t = 0s -->
+          <circle cx="80" cy="130" r="14" fill="#1d4ed8"/>
+          <text x="80" y="102" font-size="14" font-weight="bold" text-anchor="middle" fill="#0f766e">t = 0 s</text>
+          <text x="80" y="165" font-size="14" font-weight="bold" text-anchor="middle" fill="#1d4ed8">v = 0 m/s</text>
+
+          <!-- Punto t = 1s -->
+          <circle cx="190" cy="130" r="14" fill="#1d4ed8"/>
+          <line x1="208" y1="130" x2="245" y2="130" stroke="#1d4ed8" stroke-width="4"/>
+          <polygon points="245,124 257,130 245,136" fill="#1d4ed8"/>
+          <text x="190" y="102" font-size="14" font-weight="bold" text-anchor="middle" fill="#0f766e">t = 1 s</text>
+          <text x="190" y="165" font-size="14" font-weight="bold" text-anchor="middle" fill="#1d4ed8">v = 2 m/s</text>
+
+          <!-- Punto t = 2s -->
+          <circle cx="380" cy="130" r="14" fill="#1d4ed8"/>
+          <line x1="398" y1="130" x2="465" y2="130" stroke="#1d4ed8" stroke-width="4"/>
+          <polygon points="465,124 477,130 465,136" fill="#1d4ed8"/>
+          <text x="380" y="102" font-size="14" font-weight="bold" text-anchor="middle" fill="#0f766e">t = 2 s</text>
+          <text x="380" y="165" font-size="14" font-weight="bold" text-anchor="middle" fill="#1d4ed8">v = 4 m/s</text>
+
+          <!-- Punto t = 3s -->
+          <circle cx="630" cy="130" r="14" fill="#1d4ed8"/>
+          <line x1="648" y1="130" x2="735" y2="130" stroke="#1d4ed8" stroke-width="4"/>
+          <polygon points="735,124 747,130 735,136" fill="#1d4ed8"/>
+          <text x="630" y="102" font-size="14" font-weight="bold" text-anchor="middle" fill="#0f766e">t = 3 s</text>
+          <text x="630" y="165" font-size="14" font-weight="bold" text-anchor="middle" fill="#1d4ed8">v = 6 m/s</text>
+
+          <!-- Etichetta accelerazione in alto -->
+          <rect x="230" y="18" width="300" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+          <text x="380" y="41" font-size="15" font-weight="bold" text-anchor="middle" fill="#b45309">a = +2 m/s² (ogni secondo +2 m/s)</text>
+        </svg>
+        <div class="diagram-caption">
+          Osserva due cose importanti: la freccia blu (la velocità) si allunga sempre dello stesso tratto, e la distanza tra i pallini (lo spazio percorso) diventa sempre più grande.
+        </div>
+      </div>
+
+      <div class="step-item step-warn">
+        <span class="step-num">Attenzione all'unità di misura: m/s²</span>
+        Dire che <span class="sym-a">a = 2 m/s²</span> significa: <em>"la velocità aumenta di 2 metri al secondo, ogni secondo"</em>.
+      </div>
+    </article>
+
+    <!-- 2. I DUE GRAFICI FONDAMENTALI -->
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">2. Come riconoscere il moto dai grafici</h2>
+        <span class="badge">Lettura visiva</span>
+      </div>
+      <p>Nelle verifiche di Fisica si usano due grafici principali. Guardane bene la forma:</p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; margin-top: 16px;">
+        <!-- GRAFICO V-T -->
+        <div class="diagram-box" style="margin: 0;">
+          <h4 style="color: #1d4ed8; margin-bottom: 8px;">Grafico Velocità – Tempo (v, t)</h4>
+          <svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
+            <!-- Assi -->
+            <line x1="50" y1="190" x2="290" y2="190" stroke="#334155" stroke-width="2.5"/>
+            <line x1="50" y1="190" x2="50" y2="25" stroke="#334155" stroke-width="2.5"/>
+            <!-- Retta inclinata -->
+            <line x1="50" y1="150" x2="270" y2="45" stroke="#1d4ed8" stroke-width="4"/>
+            <!-- v0 -->
+            <circle cx="50" cy="150" r="5" fill="#1d4ed8"/>
+            <text x="38" y="155" font-size="13" font-weight="bold" text-anchor="end" fill="#1d4ed8">v₀</text>
+            <!-- Etichette assi -->
+            <text x="285" y="212" font-size="14" font-weight="bold" fill="#0f766e">t (s)</text>
+            <text x="15" y="35" font-size="14" font-weight="bold" fill="#1d4ed8">v (m/s)</text>
+            <!-- Nota -->
+            <text x="175" y="135" font-size="13" font-weight="bold" fill="#1e3a8a">È una RETTA INCLINATA</text>
+          </svg>
+          <p style="font-size: 0.92rem; margin-top: 8px;">
+            Nel grafico <strong>(v, t)</strong> il moto accelerato è sempre una <strong>linea retta inclinata</strong>. Se parte da ferma (<span class="sym-v">v₀ = 0</span>), la retta parte dall'origine (0,0).
+          </p>
+        </div>
+
+        <!-- GRAFICO S-T -->
+        <div class="diagram-box" style="margin: 0;">
+          <h4 style="color: #6d28d9; margin-bottom: 8px;">Grafico Spazio – Tempo (s, t)</h4>
+          <svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
+            <!-- Assi -->
+            <line x1="50" y1="190" x2="290" y2="190" stroke="#334155" stroke-width="2.5"/>
+            <line x1="50" y1="190" x2="50" y2="25" stroke="#334155" stroke-width="2.5"/>
+            <!-- Parabola -->
+            <path d="M 50 190 Q 170 185 265 40" fill="none" stroke="#6d28d9" stroke-width="4"/>
+            <!-- Etichette assi -->
+            <text x="285" y="212" font-size="14" font-weight="bold" fill="#0f766e">t (s)</text>
+            <text x="15" y="35" font-size="14" font-weight="bold" fill="#6d28d9">s (m)</text>
+            <!-- Nota -->
+            <text x="135" y="115" font-size="13" font-weight="bold" fill="#5b21b6">È una CURVA (parabola)</text>
+          </svg>
+          <p style="font-size: 0.92rem; margin-top: 8px;">
+            Nel grafico <strong>(s, t)</strong> lo spazio cresce sempre più rapidamente, quindi il grafico è un <strong>ramo di parabola</strong> che sale verso l'alto.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. ACCELERAZIONE POSITIVA O NEGATIVA -->
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">3. Accelerazione positiva (+) e decelerazione (−)</h2>
+        <span class="badge">Il segno conta</span>
+      </div>
+      <table class="clean-table">
+        <thead>
+          <tr>
+            <th>Situazione</th>
+            <th>Segno di <span class="sym-a">a</span></th>
+            <th>Che cosa succede alla velocità</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>L'auto accelera</strong> (parte dal semaforo)</td>
+            <td><strong style="color: #166534;">Positivo (+)</strong><br>es. a = +3 m/s²</td>
+            <td>La velocità <strong>aumenta</strong> ogni secondo.</td>
+          </tr>
+          <tr>
+            <td><strong>L'auto frena</strong> (decelerazione)</td>
+            <td><strong style="color: #991b1b;">Negativo (−)</strong><br>es. a = −3 m/s²</td>
+            <td>La velocità <strong>diminuisce</strong> ogni secondo fino a fermarsi (<span class="sym-v">v = 0</span>).</td>
+          </tr>
+          <tr>
+            <td><strong>Caduta libera</strong> verso il basso</td>
+            <td><strong style="color: #b45309;">g = 9,8 m/s²</strong></td>
+            <td>Un oggetto lasciato cadere accelera verso il basso con accelerazione di gravità <strong>g ≈ 9,8 m/s²</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </section>
+
+  <!-- ==================== SEZIONE 2: FORMULE ED ESEMPI ==================== -->
+  <section id="tab-formule" class="hidden">
+
+    <!-- ATTENZIONE UNITA' DI MISURA -->
+    <div class="card" style="background: #fffbeb; border-color: #f59e0b;">
+      <div class="card-header" style="border-bottom-color: #fde68a;">
+        <h2 class="card-title" style="color: #b45309;">Regola d'Oro prima di iniziare i calcoli</h2>
+        <span class="badge" style="background: #fef3c7; color: #b45309;">Passo 0</span>
+      </div>
+      <p>
+        Controlla sempre le unità di misura! Se il problema ti dà la velocità in <strong>km/h</strong>, devi trasformarla in <strong>m/s</strong> prima di usare le formule:
+      </p>
+      <div class="formula-box" style="background: #ffffff; border-color: #f59e0b;">
+        <div class="formula-math">da km/h a m/s  ➔  dividi per 3,6</div>
+        <div style="font-size: 0.95rem; color: #475569;">Esempio: 72 km/h : 3,6 = <strong>20 m/s</strong></div>
+      </div>
+    </div>
+
+    <!-- FORMULA 1: ACCELERAZIONE -->
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">Formula 1: Calcolare l'accelerazione</h2>
+        <span class="badge">Definizione</span>
+      </div>
+      <div class="formula-box">
+        <div class="formula-math">
+          <span class="sym-a">a</span> = (<span class="sym-v">v</span> − <span class="sym-v">v₀</span>) / <span class="sym-t">t</span>
+        </div>
+        <div class="formula-legend">
+          <span class="legend-item"><span class="sym-v">v</span> = velocità finale</span>
+          <span class="legend-item"><span class="sym-v">v₀</span> = velocità iniziale</span>
+          <span class="legend-item"><span class="sym-t">t</span> = tempo impiegato</span>
+        </div>
+      </div>
+      <p><strong>Come si legge:</strong> fai la differenza tra velocità finale e velocità iniziale, poi dividi per il tempo.</p>
+    </article>
+
+    <!-- FORMULA 2: LEGGE DELLA VELOCITA' -->
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">Formula 2: Calcolare la velocità dopo un tempo t</h2>
+        <span class="badge">Legge delle velocità</span>
+      </div>
+      <div class="formula-box">
+        <div class="formula-math">
+          <span class="sym-v">v</span> = <span class="sym-v">v₀</span> + <span class="sym-a">a</span> · <span class="sym-t">t</span>
+        </div>
+        <div class="formula-legend">
+          <span class="legend-item">Se il corpo parte da fermo: <span class="sym-v">v₀ = 0</span>, quindi <span class="sym-v">v</span> = <span class="sym-a">a</span> · <span class="sym-t">t</span></span>
+        </div>
+      </div>
+    </article>
+
+    <!-- FORMULA 3: LEGGE ORARIA -->
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">Formula 3: Calcolare lo spazio percorso (Legge Oraria)</h2>
+        <span class="badge">Legge oraria</span>
+      </div>
+      <div class="formula-box">
+        <div class="formula-math">
+          <span class="sym-s">s</span> = <span class="sym-v">v₀</span> · <span class="sym-t">t</span> + ½ · <span class="sym-a">a</span> · <span class="sym-t">t²</span>
+        </div>
+        <div class="formula-legend">
+          <span class="legend-item">Se parte da fermo (<span class="sym-v">v₀ = 0</span>), il primo pezzo sparisce: <span class="sym-s">s</span> = ½ · <span class="sym-a">a</span> · <span class="sym-t">t²</span></span>
+        </div>
+      </div>
+      <div class="step-item step-warn">
+        <span class="step-num">Attenzione al quadrato t²!</span>
+        Ricorda che <strong>t² significa t × t</strong> (non t × 2). Ad esempio, se <span class="sym-t">t = 4 s</span>, allora <span class="sym-t">t²</span> = 4 × 4 = <strong>16</strong>.
+      </div>
+    </article>
+
+    <!-- PROBLEMA GUIDATO PASSO-PASSO -->
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">Esempio Risolto Passo-Passo</h2>
+        <span class="badge">Metodo di lavoro</span>
+      </div>
+      <p style="background: #eff6ff; padding: 14px; border-radius: 10px; border: 1px solid #bfdbfe;">
+        <strong>Testo del problema:</strong> Una moto parte da ferma e accelera con accelerazione costante <span class="sym-a">a = 4 m/s²</span> per <span class="sym-t">5 secondi</span>. Calcola la velocità finale e lo spazio percorso.
+      </p>
+
+      <div class="step-list">
+        <div class="step-item">
+          <span class="step-num">Passo 1 — Scrivi i dati in colonna</span>
+          • "parte da ferma" significa: <span class="sym-v">v₀ = 0 m/s</span><br>
+          • Accelerazione: <span class="sym-a">a = 4 m/s²</span><br>
+          • Tempo: <span class="sym-t">t = 5 s</span><br>
+          • Incognite: <span class="sym-v">v = ?</span> e <span class="sym-s">s = ?</span>
+        </div>
+
+        <div class="step-item">
+          <span class="step-num">Passo 2 — Calcola la velocità finale</span>
+          Uso la formula: <span class="sym-v">v</span> = <span class="sym-v">v₀</span> + <span class="sym-a">a</span> · <span class="sym-t">t</span><br>
+          Sostituisco i numeri: <span class="sym-v">v</span> = 0 + 4 · 5 = <strong>20 m/s</strong>
+        </div>
+
+        <div class="step-item">
+          <span class="step-num">Passo 3 — Calcola lo spazio percorso</span>
+          Uso la formula: <span class="sym-s">s</span> = <span class="sym-v">v₀</span> · <span class="sym-t">t</span> + ½ · <span class="sym-a">a</span> · <span class="sym-t">t²</span><br>
+          Poiché <span class="sym-v">v₀ = 0</span>, calcolo: <span class="sym-s">s</span> = 0 + ½ · 4 · (5)²<br>
+          Prima faccio il quadrato: 5² = 5 × 5 = 25<br>
+          Poi moltiplico: ½ · 4 · 25 = 2 · 25 = <strong>50 m</strong>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== SEZIONE 3: LABORATORIO VISIVO ==================== -->
+  <section id="tab-laboratorio" class="hidden">
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">Laboratorio Interattivo: Guarda come cambiano Velocità e Spazio</h2>
+        <span class="badge">Sposta i cursori</span>
+      </div>
+      <p style="margin-bottom: 16px;">
+        Prova a cambiare i valori con i cursori qui sotto per vedere subito come si comporta un corpo in movimento e come cambiano i numeri nelle formule.
+      </p>
+
+      <div class="sim-controls">
+        <div class="slider-group">
+          <label for="sl-v0"><span class="sym-v">v₀</span> Velocità iniziale: <span id="lbl-v0">0</span> m/s</label>
+          <input type="range" id="sl-v0" min="0" max="10" step="1" value="0" oninput="updateSim()" />
+        </div>
+        <div class="slider-group">
+          <label for="sl-a"><span class="sym-a">a</span> Accelerazione: <span id="lbl-a">2</span> m/s²</label>
+          <input type="range" id="sl-a" min="1" max="6" step="1" value="2" oninput="updateSim()" />
+        </div>
+        <div class="slider-group">
+          <label for="sl-t"><span class="sym-t">t</span> Tempo trascorso: <span id="lbl-t">4</span> s</label>
+          <input type="range" id="sl-t" min="0" max="8" step="1" value="4" oninput="updateSim()" />
+        </div>
+      </div>
+
+      <!-- PISTA VISIVA -->
+      <div class="diagram-box">
+        <svg id="sim-svg" viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg">
+          <!-- Pista -->
+          <rect x="40" y="75" width="680" height="14" rx="7" fill="#e2e8f0"/>
+          <!-- Tacche metri -->
+          <line x1="50" y1="95" x2="50" y2="110" stroke="#64748b" stroke-width="2"/>
+          <text x="50" y="128" font-size="12" text-anchor="middle" fill="#475569">0 m</text>
+
+          <line x1="215" y1="95" x2="215" y2="110" stroke="#64748b" stroke-width="2"/>
+          <text x="215" y="128" font-size="12" text-anchor="middle" fill="#475569">50 m</text>
+
+          <line x1="380" y1="95" x2="380" y2="110" stroke="#64748b" stroke-width="2"/>
+          <text x="380" y="128" font-size="12" text-anchor="middle" fill="#475569">100 m</text>
+
+          <line x1="545" y1="95" x2="545" y2="110" stroke="#64748b" stroke-width="2"/>
+          <text x="545" y="128" font-size="12" text-anchor="middle" fill="#475569">150 m</text>
+
+          <line x1="710" y1="95" x2="710" y2="110" stroke="#64748b" stroke-width="2"/>
+          <text x="710" y="128" font-size="12" text-anchor="middle" fill="#475569">200 m</text>
+
+          <!-- Scia percorso -->
+          <rect id="sim-trail" x="50" y="75" width="0" height="14" rx="7" fill="#c4b5fd"/>
+
+          <!-- Veicolo / Pallina -->
+          <circle id="sim-car" cx="50" cy="65" r="18" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/>
+          <text id="sim-car-txt" x="50" y="36" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e3a8a">s = 0 m</text>
+        </svg>
+      </div>
+
+      <!-- RISULTATI NUMERICI CHIARI -->
+      <div class="sim-readout">
+        <div class="readout-card" style="border-color: #93c5fd;">
+          <div class="sym-v">Velocità finale (v)</div>
+          <div class="readout-val" id="out-v" style="color: #1d4ed8;">8 m/s</div>
+          <div style="font-size: 0.85rem; color: #475569; margin-top: 4px;" id="calc-v">0 + 2 × 4</div>
+        </div>
+        <div class="readout-card" style="border-color: #c4b5fd;">
+          <div class="sym-s">Spazio percorso (s)</div>
+          <div class="readout-val" id="out-s" style="color: #6d28d9;">16 m</div>
+          <div style="font-size: 0.85rem; color: #475569; margin-top: 4px;" id="calc-s">0×4 + ½×2×4²</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== SEZIONE 4: VERIFICA ==================== -->
+  <section id="tab-verifica" class="hidden">
+    <div id="quiz-container"></div>
+    <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+      <button class="btn primary" onclick="gradeQuiz()">Controlla le risposte</button>
+      <button class="btn" onclick="resetQuiz()">Ricomincia da capo</button>
+    </div>
+    <div id="quiz-score" class="score-box hidden"></div>
+  </section>
+</div>
+
+<script>
+  // Gestione schede
+  function showTab(tabName, btn) {
+    ['teoria', 'formule', 'laboratorio', 'verifica'].forEach(t => {
+      document.getElementById('tab-' + t).classList.add('hidden');
+    });
+    document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+
+  // Simulatore visivo
+  function updateSim() {
+    const v0 = parseFloat(document.getElementById('sl-v0').value);
+    const a = parseFloat(document.getElementById('sl-a').value);
+    const t = parseFloat(document.getElementById('sl-t').value);
+
+    document.getElementById('lbl-v0').textContent = v0;
+    document.getElementById('lbl-a').textContent = a;
+    document.getElementById('lbl-t').textContent = t;
+
+    const v = v0 + a * t;
+    const s = v0 * t + 0.5 * a * t * t;
+
+    document.getElementById('out-v').textContent = v + " m/s";
+    document.getElementById('calc-v').textContent = `${v0} + ${a} × ${t}`;
+
+    document.getElementById('out-s').textContent = s + " m";
+    document.getElementById('calc-s').textContent = `${v0}×${t} + ½×${a}×${t}²`;
+
+    // Mappa s (da 0 a 200 m) su coordinata x (da 50 a 710 px -> 660 px)
+    const maxS = 200;
+    const clampedS = Math.min(s, maxS);
+    const xPos = 50 + (clampedS / maxS) * 660;
+
+    document.getElementById('sim-car').setAttribute('cx', xPos);
+    document.getElementById('sim-car-txt').setAttribute('x', xPos);
+    document.getElementById('sim-car-txt').textContent = `s = ${s} m`;
+    document.getElementById('sim-trail').setAttribute('width', Math.max(0, xPos - 50));
+  }
+
+  // Domande di verifica graduali (concetti -> lettura grafici -> calcoli guidati)
+  const quizData = [
+    {
+      tag: "1. Concetto base",
+      q: "Che cosa significa dire che un'auto ha un'accelerazione costante di 3 m/s²?",
+      options: [
+        "Che percorre sempre 3 metri ogni secondo",
+        "Che la sua velocità aumenta di 3 m/s ogni secondo",
+        "Che si ferma dopo 3 secondi"
+      ],
+      correct: 1,
+      exp: "Esatto! L'accelerazione indica di quanto cambia la velocità in ogni secondo: +3 m/s ogni secondo."
+    },
+    {
+      tag: "2. Segno dell'accelerazione",
+      q: "Un treno sta frenando per fermarsi in stazione. Che segno ha la sua accelerazione?",
+      options: [
+        "Positivo (+)",
+        "Negativo (−)",
+        "Uguale a zero (0)"
+      ],
+      correct: 1,
+      exp: "Quando un corpo frena la sua velocità diminuisce, quindi l'accelerazione è negativa (decelerazione)."
+    },
+    {
+      tag: "3. Lettura dei grafici",
+      q: "Nel moto rettilineo uniformemente accelerato, che forma ha il grafico Velocità–Tempo (v, t)?",
+      options: [
+        "Una linea orizzontale piatta",
+        "Una linea retta inclinata",
+        "Un cerchio"
+      ],
+      correct: 1,
+      exp: "Poiché la velocità cresce in modo regolare ogni secondo, nel grafico (v, t) otteniamo una linea retta inclinata."
+    },
+    {
+      tag: "4. Lettura dei grafici",
+      q: "Sempre nel moto accelerato, che forma ha invece il grafico Spazio–Tempo (s, t)?",
+      options: [
+        "Un ramo di parabola (linea curva che sale)",
+        "Una linea orizzontale",
+        "Una linea che scende verso zero"
+      ],
+      correct: 0,
+      exp: "Nel grafico (s, t) compare il tempo al quadrato (t²), quindi la rappresentazione è una curva chiamata parabola."
+    },
+    {
+      tag: "5. Equivalenze",
+      q: "Un problema ti dà la velocità di 36 km/h. Quanto vale in m/s?",
+      options: [
+        "360 m/s",
+        "10 m/s (perché 36 : 3,6 = 10)",
+        "129,6 m/s"
+      ],
+      correct: 1,
+      exp: "Per passare da km/h a m/s si divide sempre per 3,6: 36 : 3,6 = 10 m/s."
+    },
+    {
+      tag: "6. Calcolo semplice — Velocità",
+      q: "Un ciclista parte da fermo (v₀ = 0) e accelera con a = 2 m/s² per t = 6 secondi. Qual è la sua velocità finale?",
+      options: [
+        "8 m/s",
+        "12 m/s",
+        "3 m/s"
+      ],
+      correct: 1,
+      exp: "Usiamo v = v₀ + a · t. Con v₀ = 0 diventa: v = 2 × 6 = 12 m/s."
+    },
+    {
+      tag: "7. Calcolo semplice — Accelerazione",
+      q: "Un'auto passa da v₀ = 10 m/s a v = 25 m/s in t = 5 secondi. Quanto vale l'accelerazione?",
+      options: [
+        "3 m/s²",
+        "5 m/s²",
+        "15 m/s²"
+      ],
+      correct: 0,
+      exp: "Prima troviamo di quanto è aumentata la velocità: 25 − 10 = 15 m/s. Poi dividiamo per il tempo: 15 : 5 = 3 m/s²."
+    },
+    {
+      tag: "8. Calcolo — Spazio percorso",
+      q: "Un oggetto parte da fermo (v₀ = 0) con accelerazione a = 2 m/s². Quanti metri percorre in t = 3 secondi? (Ricorda: s = ½ · a · t²)",
+      options: [
+        "6 m",
+        "9 m",
+        "18 m"
+      ],
+      correct: 1,
+      exp: "Calcoliamo prima il quadrato del tempo: t² = 3 × 3 = 9. Poi: s = ½ × 2 × 9 = 1 × 9 = 9 m."
+    }
+  ];
+
+  function renderQuiz() {
+    const container = document.getElementById('quiz-container');
+    container.innerHTML = quizData.map((item, idx) => `
+      <div class="quiz-card">
+        <div class="quiz-tag">${item.tag}</div>
+        <div class="quiz-q">${item.q}</div>
+        <div class="quiz-options">
+          ${item.options.map((opt, oIdx) => `
+            <label class="opt-label" id="opt-${idx}-${oIdx}">
+              <input type="radio" name="q-${idx}" value="${oIdx}" />
+              <span>${opt}</span>
+            </label>
+          `).join('')}
+        </div>
+        <div class="explanation hidden" id="exp-${idx}">${item.exp}</div>
+      </div>
+    `).join('');
+    document.getElementById('quiz-score').classList.add('hidden');
+  }
+
+  function gradeQuiz() {
+    let score = 0;
+    quizData.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="q-${idx}"]:checked`);
+      item.options.forEach((_, oIdx) => {
+        const lbl = document.getElementById(`opt-${idx}-${oIdx}`);
+        lbl.classList.remove('correct', 'wrong');
+        if (oIdx === item.correct) {
+          lbl.classList.add('correct');
+        }
+      });
+
+      if (selected) {
+        const val = parseInt(selected.value, 10);
+        if (val === item.correct) {
+          score++;
+        } else {
+          document.getElementById(`opt-${idx}-${val}`).classList.add('wrong');
+        }
+      }
+      document.getElementById(`exp-${idx}`).classList.remove('hidden');
+    });
+
+    const box = document.getElementById('quiz-score');
+    box.classList.remove('hidden');
+    box.textContent = `Hai risposto correttamente a ${score} domande su ${quizData.length}!`;
+  }
+
+  function resetQuiz() {
+    renderQuiz();
+  }
+
+  // Avvio iniziale
+  updateSim();
+  renderQuiz();
+</script>
+</body>
+</html>

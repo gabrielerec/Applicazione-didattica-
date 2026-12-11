@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applicazioni Didattiche — Portale di Studio</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f8;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #dbeafe;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Verdana", "Segoe UI", Tahoma, Geneva, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 32px 20px;
+      border-bottom: 4px solid #0f172a;
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 18px;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .refresh-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .refresh-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .app-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .app-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.4;
+    }
+
+    .app-file {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      word-break: break-all;
+    }
+
+    .open-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      transition: background 0.15s ease;
+    }
+
+    .open-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .message-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>Applicazioni Didattiche</h1>
+    <p>Schede interattive, mappe visive e verifiche per lo studio</p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="status-bar">
+    <span id="status-text">Caricamento delle schede in corso...</span>
+    <button class="refresh-btn" onclick="loadApps(true)">Aggiorna elenco</button>
+  </div>
+
+  <div id="apps-container" class="grid"></div>
+</div>
+
+<script>
+  const GITHUB_USER = "gabrielerec";
+  const GITHUB_REPO = "Applicazione-didattica-";
+
+  // Elenco di riserva nel caso in cui l'API GitHub fosse temporaneamente non raggiungibile
+  const FALLBACK_FILES = [
+    "storia_romana_asia-v2.html",
+    "fisica_moto_accelerato_asia.html"
+  ];
+
+  function formatTitle(filename) {
+    let clean = filename
+      .replace(/\.html$/i, "")
+      .replace(/[-_]?v\d+$/i, "")
+      .replace(/[-_]+/g, " ")
+      .trim();
+
+    return clean.charAt(0).toUpperCase() + clean.slice(1);
+  }
+
+  function detectSubject(filename) {
+    const lower = filename.toLowerCase();
+    if (lower.includes("storia")) return "Storia";
+    if (lower.includes("fisica")) return "Fisica";
+    if (lower.includes("matematica") || lower.includes("algebra") || lower.includes("geometria")) return "Matematica";
+    if (lower.includes("grammatica") || lower.includes("italiano") || lower.includes("letteratura")) return "Italiano";
+    if (lower.includes("inglese") || lower.includes("english")) return "Inglese";
+    if (lower.includes("scienze") || lower.includes("biologia") || lower.includes("chimica")) return "Scienze";
+    return "Scheda Interattiva";
+  }
+
+  function renderCards(files) {
+    const container = document.getElementById("apps-container");
+    const htmlFiles = files
+      .filter(name => name.toLowerCase().endsWith(".html") && name.toLowerCase() !== "index.html")
+      .sort((a, b) => a.localeCompare(b, "it"));
+
+    if (htmlFiles.length === 0) {
+      document.getElementById("status-text").textContent = "Nessuna scheda trovata.";
+      container.innerHTML = `<div class="message-box">Carica i file .html nella repository per vederli apparire qui automaticamente.</div>`;
+      return;
+    }
+
+    document.getElementById("status-text").textContent =
+      `${htmlFiles.length} ${htmlFiles.length === 1 ? "scheda disponibile" : "schede disponibili"}`;
+
+    container.innerHTML = htmlFiles.map(file => `
+      <div class="app-card">
+        <div>
+          <span class="app-badge">${detectSubject(file)}</span>
+          <div class="app-title">${formatTitle(file)}</div>
+          <div class="app-file">${file}</div>
+        </div>
+        <a class="open-btn" href="./${encodeURIComponent(file)}">Apri scheda →</a>
+      </div>
+    `).join("");
+  }
+
+  async function loadApps(forceRefresh = false) {
+    const status = document.getElementById("status-text");
+    status.textContent = "Aggiornamento elenco in corso...";
+
+    const cacheBust = forceRefresh ? `?t=${Date.now()}` : "";
+    const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${cacheBust}`;
+
+    try {
+      const response = await fetch(apiUrl);
+      if (!response.ok) throw new Error("Errore API GitHub");
+      const data = await response.json();
+      const fileNames = data
+        .filter(item => item.type === "file")
+        .map(item => item.name);
+      renderCards(fileNames);
+    } catch (err) {
+      status.textContent = "Elenco offline (riprova tra qualche istante per i nuovi file)";
+      renderCards(FALLBACK_FILES);
+    }
+  }
+
+  loadApps();
+</script>
+</body>
+</html>
