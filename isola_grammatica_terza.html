@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Isola della Grammatica - Terza Elementare</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@500;700;800&display=swap');
+
+  :root {
+    --art-color: #FF6B6B;
+    --art-bg: #FFE8E8;
+    --art-dark: #D64545;
+    --nom-color: #4ECDC4;
+    --nom-bg: #E0F7F5;
+    --nom-dark: #2B9E96;
+    --agg-color: #FFB703;
+    --agg-bg: #FFF5D6;
+    --agg-dark: #D49400;
+    --ver-color: #6C63FF;
+    --ver-bg: #EAE8FF;
+    --ver-dark: #4840D6;
+    --bg-sky: #EBF5FF;
+    --card-bg: #FFFFFF;
+    --text-main: #2B3445;
+    --text-muted: #5C6B82;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #E0F2FE 0%, #F0FDF4 50%, #FEF3C7 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 16px;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .badge-title {
+    font-family: 'Fredoka', sans-serif;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* Header & Scoreboard */
+  header {
+    background: white;
+    border-radius: 24px;
+    padding: 18px 24px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    border-bottom: 5px solid #D0E3FF;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    font-size: 2.5rem;
+    animation: bounce 2.5s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .logo-text h1 {
+    font-size: 1.65rem;
+    color: #1E3A8A;
+    line-height: 1.1;
+  }
+
+  .logo-text p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .stats-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .stat-pill.stars {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    color: #B45309;
+  }
+
+  .sound-btn {
+    background: #EFF6FF;
+    border: 2px solid #BFDBFE;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .sound-btn:hover {
+    transform: scale(1.1);
+  }
+
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .nav-btn {
+    background: white;
+    border: 3px solid transparent;
+    border-radius: 20px;
+    padding: 14px 16px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .nav-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+  }
+
+  .nav-btn.active {
+    background: #2563EB;
+    color: white;
+    border-color: #1D4ED8;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+  }
+
+  /* Sections */
+  .section {
+    display: none;
+    animation: fadeIn 0.35s ease;
+  }
+
+  .section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Section 1: Ripasso Cards */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+  }
+
+  .grammar-card {
+    background: white;
+    border-radius: 24px;
+    padding: 22px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    border-top: 8px solid #ccc;
+    transition: transform 0.25s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .grammar-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .grammar-card.art { border-color: var(--art-color); }
+  .grammar-card.nom { border-color: var(--nom-color); }
+  .grammar-card.agg { border-color: var(--agg-color); }
+  .grammar-card.ver { border-color: var(--ver-color); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+  }
+
+  .art .card-icon { background: var(--art-bg); }
+  .nom .card-icon { background: var(--nom-bg); }
+  .agg .card-icon { background: var(--agg-bg); }
+  .ver .card-icon { background: var(--ver-bg); }
+
+  .card-header h2 {
+    font-size: 1.35rem;
+  }
+
+  .art h2 { color: var(--art-dark); }
+  .nom h2 { color: var(--nom-dark); }
+  .agg h2 { color: var(--agg-dark); }
+  .ver h2 { color: var(--ver-dark); }
+
+  .card-desc {
+    font-size: 0.98rem;
+    line-height: 1.5;
+    margin-bottom: 14px;
+    color: var(--text-main);
+  }
+
+  .trick-box {
+    background: #F8FAFC;
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    margin-bottom: 14px;
+    border-left: 4px solid #94A3B8;
+  }
+
+  .art .trick-box { background: var(--art-bg); border-color: var(--art-color); }
+  .nom .trick-box { background: var(--nom-bg); border-color: var(--nom-color); }
+  .agg .trick-box { background: var(--agg-bg); border-color: var(--agg-color); }
+  .ver .trick-box { background: var(--ver-bg); border-color: var(--ver-color); }
+
+  .examples-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    padding: 5px 11px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  .chip:hover { transform: scale(1.08); }
+  .art .chip { background: var(--art-color); color: white; }
+  .nom .chip { background: var(--nom-color); color: white; }
+  .agg .chip { background: var(--agg-color); color: #2B3445; }
+  .ver .chip { background: var(--ver-color); color: white; }
+
+  /* Game Containers */
+  .game-box {
+    background: white;
+    border-radius: 28px;
+    padding: 26px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+  }
+
+  .game-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 2px dashed #E2E8F0;
+  }
+
+  .game-top h2 {
+    font-size: 1.5rem;
+    color: #1E3A8A;
+  }
+
+  .lives {
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+  }
+
+  .instructions {
+    background: #F1F5F9;
+    padding: 12px 18px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Game 1: Word Sorter */
+  .word-bank {
+    min-height: 85px;
+    background: #F8FAFC;
+    border: 3px dashed #CBD5E1;
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .draggable-word {
+    background: white;
+    border: 3px solid #3B82F6;
+    color: #1E3A8A;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    border-radius: 16px;
+    cursor: grab;
+    box-shadow: 0 5px 0 #93C5FD;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .draggable-word:hover {
+    transform: translateY(-2px);
+  }
+
+  .draggable-word.selected {
+    background: #2563EB;
+    color: white;
+    transform: scale(1.08);
+    box-shadow: 0 6px 15px rgba(37,99,235,0.4);
+  }
+
+  .buckets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+  }
+
+  .bucket {
+    border-radius: 22px;
+    padding: 16px;
+    min-height: 170px;
+    border: 3px dashed transparent;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .bucket.art { background: var(--art-bg); border-color: var(--art-color); }
+  .bucket.nom { background: var(--nom-bg); border-color: var(--nom-color); }
+  .bucket.agg { background: var(--agg-bg); border-color: var(--agg-color); }
+  .bucket.ver { background: var(--ver-bg); border-color: var(--ver-color); }
+
+  .bucket.drag-over {
+    transform: scale(1.03);
+    border-style: solid;
+  }
+
+  .bucket-header {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .bucket.art .bucket-header { color: var(--art-dark); }
+  .bucket.nom .bucket-header { color: var(--nom-dark); }
+  .bucket.agg .bucket-header { color: var(--agg-dark); }
+  .bucket.ver .bucket-header { color: var(--ver-dark); }
+
+  .bucket-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .sorted-pill {
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: white;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .bucket.art .sorted-pill { background: var(--art-color); }
+  .bucket.nom .sorted-pill { background: var(--nom-color); }
+  .bucket.agg .sorted-pill { background: var(--agg-color); color: #2B3445; }
+  .bucket.ver .sorted-pill { background: var(--ver-color); }
+
+  @keyframes popIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Game 2: Sentence Detective */
+  .palette-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .brush-btn {
+    padding: 10px 18px;
+    border-radius: 16px;
+    border: 3px solid transparent;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.75;
+  }
+
+  .brush-btn.active {
+    opacity: 1;
+    transform: scale(1.07);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    border-color: #1E293B;
+  }
+
+  .brush-btn.art { background: var(--art-color); color: white; }
+  .brush-btn.nom { background: var(--nom-color); color: white; }
+  .brush-btn.agg { background: var(--agg-color); color: #2B3445; }
+  .brush-btn.ver { background: var(--ver-color); color: white; }
+
+  .sentence-stage {
+    background: #F8FAFC;
+    border-radius: 22px;
+    padding: 30px 20px;
+    text-align: center;
+    border: 2px solid #E2E8F0;
+    margin-bottom: 20px;
+  }
+
+  .sentence-emoji {
+    font-size: 3rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .sentence-words {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .s-word {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.55rem;
+    padding: 10px 18px;
+    background: white;
+    border: 3px solid #CBD5E1;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .s-word:hover {
+    transform: translateY(-3px);
+    border-color: #64748B;
+  }
+
+  .s-word.tag-art { background: var(--art-bg); border-color: var(--art-color); color: var(--art-dark); }
+  .s-word.tag-nom { background: var(--nom-bg); border-color: var(--nom-color); color: var(--nom-dark); }
+  .s-word.tag-agg { background: var(--agg-bg); border-color: var(--agg-color); color: var(--agg-dark); }
+  .s-word.tag-ver { background: var(--ver-bg); border-color: var(--ver-color); color: var(--ver-dark); }
+
+  .s-word .mini-badge {
+    display: block;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* Game 3: Quiz */
+  .quiz-question {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.45rem;
+    text-align: center;
+    color: #1E293B;
+    margin-bottom: 22px;
+    padding: 18px;
+    background: #F8FAFC;
+    border-radius: 20px;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .quiz-opt {
+    background: white;
+    border: 3px solid #CBD5E1;
+    border-radius: 18px;
+    padding: 16px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-main);
+  }
+
+  .quiz-opt:hover:not(:disabled) {
+    border-color: #3B82F6;
+    background: #EFF6FF;
+    transform: translateY(-2px);
+  }
+
+  .quiz-opt.correct {
+    background: #DCFCE7;
+    border-color: #22C55E;
+    color: #15803D;
+  }
+
+  .quiz-opt.wrong {
+    background: #FEE2E2;
+    border-color: #EF4444;
+    color: #B91C1C;
+  }
+
+  /* Action Buttons & Feedback */
+  .btn-primary {
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 18px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.15rem;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #1E40AF;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #1E40AF;
+  }
+
+  .feedback-banner {
+    text-align: center;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.25rem;
+    padding: 14px;
+    border-radius: 16px;
+    margin: 16px 0;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .feedback-banner.success {
+    background: #DCFCE7;
+    color: #166534;
+    border: 2px solid #86EFAC;
+  }
+
+  .feedback-banner.error {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 2px solid #FCA5A5;
+  }
+
+  .center-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  /* Certificate Section */
+  .diploma-card {
+    background: #FFFDF7;
+    border: 10px double #F59E0B;
+    border-radius: 28px;
+    padding: 36px 24px;
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto;
+    box-shadow: 0 15px 35px rgba(245, 158, 11, 0.15);
+    position: relative;
+  }
+
+  .diploma-card h2 {
+    font-size: 2.1rem;
+    color: #B45309;
+    margin-bottom: 8px;
+  }
+
+  .name-input {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.5rem;
+    text-align: center;
+    border: none;
+    border-bottom: 3px dashed #F59E0B;
+    background: transparent;
+    color: #1E3A8A;
+    padding: 6px 16px;
+    margin: 14px 0;
+    width: 80%;
+    max-width: 340px;
+    outline: none;
+  }
+
+  .badges-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 22px 0;
+  }
+
+  .medal {
+    background: #F1F5F9;
+    border-radius: 20px;
+    padding: 14px;
+    width: 135px;
+    opacity: 0.45;
+    filter: grayscale(1);
+    transition: all 0.3s;
+  }
+
+  .medal.unlocked {
+    opacity: 1;
+    filter: none;
+    background: #FEF3C7;
+    border: 2px solid #F59E0B;
+    transform: scale(1.05);
+  }
+
+  .medal-icon { font-size: 2.3rem; display: block; margin-bottom: 4px; }
+  .medal-name { font-weight: 800; font-size: 0.85rem; color: #78350F; }
+
+  .shake {
+    animation: shake 0.4s ease;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-6px); }
+  }
+
+  /* Confetti Canvas */
+  #confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  @media print {
+    body { background: white; }
+    header, .nav-tabs, .no-print { display: none !important; }
+    .section { display: none !important; }
+    #sec-diploma { display: block !important; }
+    .diploma-card { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="container">
+  <!-- Header -->
+  <header>
+    <div class="logo-area">
+      <div class="logo-icon">🏝️</div>
+      <div class="logo-text">
+        <h1>L'Isola della Grammatica</h1>
+        <p>Avventura di 3ª Elementare: Articoli, Nomi, Aggettivi e Verbi</p>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill stars">⭐ <span id="score-display">0</span> Punti</div>
+      <div class="stat-pill">🏆 Livello <span id="level-display">1</span></div>
+      <button class="sound-btn" id="sound-toggle" title="Attiva/Disattiva Suoni">🔊</button>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav-tabs">
+    <button class="nav-btn active" onclick="switchTab('ripasso', this)">📖 Ripasso Veloce</button>
+    <button class="nav-btn" onclick="switchTab('gioco1', this)">🧺 Smista Parole</button>
+    <button class="nav-btn" onclick="switchTab('gioco2', this)">🔍 Analizza Frase</button>
+    <button class="nav-btn" onclick="switchTab('gioco3', this)">⚡ Quiz Lampo</button>
+    <button class="nav-btn" onclick="switchTab('diploma', this)">🎓 Diploma</button>
+  </nav>
+
+  <!-- SECTION 1: RIPASSO -->
+  <section id="sec-ripasso" class="section active">
+    <div class="cards-grid">
+      <!-- Articoli -->
+      <div class="grammar-card art">
+        <div>
+          <div class="card-header">
+            <div class="card-icon">🏷️</div>
+            <h2>Gli Articoli</h2>
+          </div>
+          <p class="card-desc">Sono le <strong>paroline piccole</strong> che stanno sempre <strong>davanti al nome</strong> e ci dicono se è maschile, femminile, singolare o plurale.</p>
+          <div class="trick-box">
+            <strong>💡 Il trucco:</strong><br>
+            <em>Determinativi:</em> il, lo, la, i, gli, le, l'<br>
+            <em>Indeterminativi:</em> un, uno, una, un'
+          </div>
+        </div>
+        <div>
+          <small style="color:var(--text-muted); font-weight:700; display:block; margin-bottom:6px;">Clicca sugli esempi:</small>
+          <div class="examples-chips">
+            <span class="chip" onclick="speakWord('Il', 'Articolo determinativo maschile')">il</span>
+            <span class="chip" onclick="speakWord('La', 'Articolo determinativo femminile')">la</span>
+            <span class="chip" onclick="speakWord('Gli', 'Articolo determinativo plurale')">gli</span>
+            <span class="chip" onclick="speakWord('Una', 'Articolo indeterminativo femminile')">una</span>
+            <span class="chip" onclick="speakWord('Un', 'Articolo indeterminativo maschile')">un</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nomi -->
+      <div class="grammar-card nom">
+        <div>
+          <div class="card-header">
+            <div class="card-icon">🧸</div>
+            <h2>I Nomi</h2>
+          </div>
+          <p class="card-desc">Sono le parole che danno un nome a <strong>persone, animali o cose</strong>. Possono essere comuni (<em>gatto</em>) o propri (<em>Fufi, Roma</em>).</p>
+          <div class="trick-box">
+            <strong>💡 Il trucco:</strong><br>
+            Chiediti: <em>"Chi è?"</em> oppure <em>"Che cos'è?"</em>. Se puoi metterci davanti <strong>il / la</strong>, è quasi sempre un nome!
+          </div>
+        </div>
+        <div>
+          <small style="color:var(--text-muted); font-weight:700; display:block; margin-bottom:6px;">Clicca sugli esempi:</small>
+          <div class="examples-chips">
+            <span class="chip" onclick="speakWord('Maestra', 'Nome comune di persona')">maestra</span>
+            <span class="chip" onclick="speakWord('Delfino', 'Nome comune di animale')">delfino</span>
+            <span class="chip" onclick="speakWord('Zaino', 'Nome comune di cosa')">zaino</span>
+            <span class="chip" onclick="speakWord('Luca', 'Nome proprio di persona')">Luca</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aggettivi -->
+      <div class="grammar-card agg">
+        <div>
+          <div class="card-header">
+            <div class="card-icon">🎨</div>
+            <h2>Gli Aggettivi</h2>
+          </div>
+          <p class="card-desc">Gli <strong>aggettivi qualificativi</strong> accompagnano il nome e ci spiegano <strong>com'è</strong> una persona, un animale o una cosa.</p>
+          <div class="trick-box">
+            <strong>💡 Il trucco:</strong><br>
+            Fai la domanda magica: <em>"Com'è? Come sono?"</em><br>
+            Es. Il cane <em>com'è?</em> → <strong>allegro</strong>!
+          </div>
+        </div>
+        <div>
+          <small style="color:var(--text-muted); font-weight:700; display:block; margin-bottom:6px;">Clicca sugli esempi:</small>
+          <div class="examples-chips">
+            <span class="chip" onclick="speakWord('Veloce', 'Aggettivo qualificativo')">veloce</span>
+            <span class="chip" onclick="speakWord('Colorato', 'Aggettivo qualificativo')">colorato</span>
+            <span class="chip" onclick="speakWord('Dolce', 'Aggettivo qualificativo')">dolce</span>
+            <span class="chip" onclick="speakWord('Altissimo', 'Aggettivo qualificativo')">altissimo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verbi -->
+      <div class="grammar-card ver">
+        <div>
+          <div class="card-header">
+            <div class="card-icon">🏃</div>
+            <h2>I Verbi</h2>
+          </div>
+          <p class="card-desc">Sono il motore della frase! Indicano l'<strong>azione</strong> che qualcuno compie, oppure un modo di essere (<em>essere</em> e <em>avere</em>).</p>
+          <div class="trick-box">
+            <strong>💡 Il trucco:</strong><br>
+            Chiediti: <em>"Cosa fa? Cosa faceva? Cosa farà?"</em><br>
+            Es. La bambina <em>cosa fa?</em> → <strong>salta</strong>!
+          </div>
+        </div>
+        <div>
+          <small style="color:var(--text-muted); font-weight:700; display:block; margin-bottom:6px;">Clicca sugli esempi:</small>
+          <div class="examples-chips">
+            <span class="chip" onclick="speakWord('Corre', 'Verbo: azione al presente')">corre</span>
+            <span class="chip" onclick="speakWord('Leggeva', 'Verbo: azione al passato')">leggeva</span>
+            <span class="chip" onclick="speakWord('Voleranno', 'Verbo: azione al futuro')">voleranno</span>
+            <span class="chip" onclick="speakWord('È', 'Verbo essere')">è</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ripasso-toast" class="feedback-banner success" style="margin-top:20px;">
+      👆 Clicca sui bottoni colorati qui sopra o scegli un gioco dal menu in alto!
+    </div>
+  </section>
+
+  <!-- SECTION 2: GIOCO 1 - SMISTA PAROLE -->
+  <section id="sec-gioco1" class="section">
+    <div class="game-box">
+      <div class="game-top">
+        <h2>🧺 Smista le Parole nei Forzieri</h2>
+        <div class="lives" id="g1-lives">❤️❤️❤️</div>
+      </div>
+      <div class="instructions">
+        <span>👉</span>
+        <span>Trascina ogni parola nel forziere giusto (oppure <strong>clicca prima sulla parola</strong> e poi <strong>sul forziere</strong>!).</span>
+      </div>
+
+      <div class="word-bank" id="word-bank"></div>
+
+      <div class="buckets-grid">
+        <div class="bucket art" data-type="art" onclick="handleBucketClick('art')">
+          <div class="bucket-header">🏷️ ARTICOLI</div>
+          <div class="bucket-items" id="bucket-art"></div>
+        </div>
+        <div class="bucket nom" data-type="nom" onclick="handleBucketClick('nom')">
+          <div class="bucket-header">🧸 NOMI</div>
+          <div class="bucket-items" id="bucket-nom"></div>
+        </div>
+        <div class="bucket agg" data-type="agg" onclick="handleBucketClick('agg')">
+          <div class="bucket-header">🎨 AGGETTIVI</div>
+          <div class="bucket-items" id="bucket-agg"></div>
+        </div>
+        <div class="bucket ver" data-type="ver" onclick="handleBucketClick('ver')">
+          <div class="bucket-header">🏃 VERBI</div>
+          <div class="bucket-items" id="bucket-ver"></div>
+        </div>
+      </div>
+
+      <div id="g1-feedback" class="feedback-banner"></div>
+
+      <div class="center-controls">
+        <button class="btn-primary" onclick="initGame1()">🔄 Nuove Parole</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: GIOCO 2 - ANALIZZA LA FRASE -->
+  <section id="sec-gioco2" class="section">
+    <div class="game-box">
+      <div class="game-top">
+        <h2>🔍 Detective della Frase</h2>
+        <div style="font-weight:800; color:#475569;">Frase <span id="g2-counter">1</span> di 6</div>
+      </div>
+      <div class="instructions">
+        <span>🖌️</span>
+        <span>Scegli un <strong>pennello colorato</strong> qui sotto e poi clicca sulle parole della frase per colorarle!</span>
+      </div>
+
+      <div class="palette-bar">
+        <button class="brush-btn art active" onclick="selectBrush('art', this)">🏷️ Articolo</button>
+        <button class="brush-btn nom" onclick="selectBrush('nom', this)">🧸 Nome</button>
+        <button class="brush-btn agg" onclick="selectBrush('agg', this)">🎨 Aggettivo</button>
+        <button class="brush-btn ver" onclick="selectBrush('ver', this)">🏃 Verbo</button>
+      </div>
+
+      <div class="sentence-stage">
+        <span class="sentence-emoji" id="g2-emoji">🐶</span>
+        <div class="sentence-words" id="g2-words"></div>
+      </div>
+
+      <div id="g2-feedback" class="feedback-banner"></div>
+
+      <div class="center-controls">
+        <button class="btn-primary" id="g2-check-btn" onclick="checkSentence()">✅ Controlla Frase</button>
+        <button class="btn-primary" id="g2-next-btn" onclick="nextSentence()" style="display:none; background: linear-gradient(135deg, #10B981, #059669); box-shadow: 0 6px 0 #047857;">➡️ Prossima Frase</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: GIOCO 3 - QUIZ LAMPO -->
+  <section id="sec-gioco3" class="section">
+    <div class="game-box">
+      <div class="game-top">
+        <h2>⚡ Quiz Lampo di Grammatica</h2>
+        <div style="font-weight:800; color:#475569;">Domanda <span id="g3-counter">1</span> di 8</div>
+      </div>
+
+      <div class="quiz-question" id="g3-question">Caricamento...</div>
+      <div class="quiz-options" id="g3-options"></div>
+      <div id="g3-feedback" class="feedback-banner"></div>
+
+      <div class="center-controls">
+        <button class="btn-primary" id="g3-next-btn" onclick="nextQuiz()" style="display:none;">➡️ Prossima Domanda</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: DIPLOMA -->
+  <section id="sec-diploma" class="section">
+    <div class="diploma-card">
+      <div style="font-size:3.5rem; margin-bottom:6px;">👑</div>
+      <h2>Attestato di Super Grammatico</h2>
+      <p style="font-size:1.1rem; color:#5C6B82; font-weight:700;">Si certifica che l'esploratore / l'esploratrice</p>
+      
+      <input type="text" class="name-input" id="student-name" placeholder="Scrivi qui il tuo nome..." maxlength="28">
+      
+      <p style="font-size:1.05rem; line-height:1.6; max-width:540px; margin: 10px auto;">
+        ha esplorato con successo <strong>L'Isola della Grammatica</strong> dimostrando di saper riconoscere <strong>Articoli, Nomi, Aggettivi e Verbi</strong>!
+      </p>
+
+      <div style="font-family:'Fredoka', sans-serif; font-size:1.4rem; color:#1E3A8A; margin:14px 0;">
+        Punteggio totale: <span id="diploma-score">0</span> ⭐
+      </div>
+
+      <div class="badges-row">
+        <div class="medal" id="medal-1">
+          <span class="medal-icon">🧺</span>
+          <span class="medal-name">Mago dei Forzieri<br>(30+ punti)</span>
+        </div>
+        <div class="medal" id="medal-2">
+          <span class="medal-icon">🔍</span>
+          <span class="medal-name">Super Detective<br>(70+ punti)</span>
+        </div>
+        <div class="medal" id="medal-3">
+          <span class="medal-icon">🏆</span>
+          <span class="medal-name">Campione di 3ª<br>(120+ punti)</span>
+        </div>
+      </div>
+
+      <div class="center-controls no-print">
+        <button class="btn-primary" onclick="window.print()">🖨️ Stampa il Diploma</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // --- AUDIO ENGINE (Web Audio API - zero external files needed) ---
+  let soundEnabled = true;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx = null;
+
+  function playTone(freq, type, duration, delay = 0) {
+    if (!soundEnabled) return;
+    if (!audioCtx) audioCtx = new AudioCtx();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+    gain.gain.setValueAtTime(0.15, audioCtx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + delay);
+    osc.stop(audioCtx.currentTime + delay + duration);
+  }
+
+  function soundSuccess() {
+    playTone(523.25, 'sine', 0.15, 0);
+    playTone(659.25, 'sine', 0.15, 0.1);
+    playTone(783.99, 'sine', 0.25, 0.2);
+  }
+
+  function soundError() {
+    playTone(220, 'triangle', 0.2, 0);
+    playTone(180, 'triangle', 0.25, 0.15);
+  }
+
+  function soundPop() {
+    playTone(440, 'sine', 0.08, 0);
+  }
+
+  document.getElementById('sound-toggle').addEventListener('click', function() {
+    soundEnabled = !soundEnabled;
+    this.textContent = soundEnabled ? '🔊' : '🔇';
+  });
+
+  // --- CONFETTI ---
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function launchConfetti() {
+    const colors = ['#FF6B6B', '#4ECDC4', '#FFB703', '#6C63FF', '#22C55E'];
+    for (let i = 0; i < 65; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: -20,
+        r: Math.random() * 6 + 4,
+        d: Math.random() * 5 + 2,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        tilt: Math.random() * 10 - 5
+      });
+    }
+    if (particles.length <= 65) animateConfetti();
+  }
+
+  function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p, idx) => {
+      p.y += p.d;
+      p.x += Math.sin(p.y * 0.03) * 2;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+      if (p.y > canvas.height) particles.splice(idx, 1);
+    });
+    if (particles.length > 0) requestAnimationFrame(animateConfetti);
+  }
+
+  // --- SCORE & NAVIGATION ---
+  let score = 0;
+
+  function addScore(pts) {
+    score += pts;
+    document.getElementById('score-display').textContent = score;
+    document.getElementById('diploma-score').textContent = score;
+    const lvl = Math.floor(score / 30) + 1;
+    document.getElementById('level-display').textContent = lvl;
+
+    if (score >= 30) document.getElementById('medal-1').classList.add('unlocked');
+    if (score >= 70) document.getElementById('medal-2').classList.add('unlocked');
+    if (score >= 120) document.getElementById('medal-3').classList.add('unlocked');
+  }
+
+  function switchTab(tabId, btn) {
+    soundPop();
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function speakWord(word, desc) {
+    soundPop();
+    const toast = document.getElementById('ripasso-toast');
+    toast.innerHTML = `✨ <strong>"${word}"</strong> → ${desc}`;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(word);
+      utter.lang = 'it-IT';
+      window.speechSynthesis.speak(utter);
+    }
+  }
+
+  // --- GAME 1: WORD SORTER ---
+  const wordPool = [
+    { w: 'il', t: 'art' }, { w: 'la', t: 'art' }, { w: 'gli', t: 'art' }, { w: 'una', t: 'art' },
+    { w: 'un', t: 'art' }, { w: 'le', t: 'art' }, { w: 'lo', t: 'art' }, { w: 'uno', t: 'art' },
+    { w: 'cane', t: 'nom' }, { w: 'scuola', t: 'nom' }, { w: 'nonna', t: 'nom' }, { w: 'albero', t: 'nom' },
+    { w: 'Sofia', t: 'nom' }, { w: 'quaderno', t: 'nom' }, { w: 'farfalla', t: 'nom' }, { w: 'mare', t: 'nom' },
+    { w: 'felice', t: 'agg' }, { w: 'giallo', t: 'agg' }, { w: 'veloce', t: 'agg' }, { w: 'piccolo', t: 'agg' },
+    { w: 'profumato', t: 'agg' }, { w: 'simpatico', t: 'agg' }, { w: 'freddo', t: 'agg' }, { w: 'morbido', t: 'agg' },
+    { w: 'corre', t: 'ver' }, { w: 'salta', t: 'ver' }, { w: 'mangia', t: 'ver' }, { w: 'dormiva', t: 'ver' },
+    { w: 'scriverò', t: 'ver' }, { w: 'leggono', t: 'ver' }, { w: 'vola', t: 'ver' }, { w: 'giocano', t: 'ver' }
+  ];
+
+  let g1Lives = 3;
+  let selectedWordEl = null;
+  let remainingWords = 0;
+
+  function initGame1() {
+    g1Lives = 3;
+    updateG1Lives();
+    selectedWordEl = null;
+    document.getElementById('g1-feedback').className = 'feedback-banner';
+    document.getElementById('g1-feedback').textContent = '';
+
+    ['art', 'nom', 'agg', 'ver'].forEach(t => {
+      document.getElementById('bucket-' + t).innerHTML = '';
+    });
+
+    // Pick 2 random words per category = 8 words
+    const roundWords = [];
+    ['art', 'nom', 'agg', 'ver'].forEach(cat => {
+      const filtered = wordPool.filter(item => item.t === cat).sort(() => Math.random() - 0.5);
+      roundWords.push(filtered[0], filtered[1]);
+    });
+    roundWords.sort(() => Math.random() - 0.5);
+    remainingWords = roundWords.length;
+
+    const bank = document.getElementById('word-bank');
+    bank.innerHTML = '';
+    roundWords.forEach((item, idx) => {
+      const el = document.createElement('div');
+      el.className = 'draggable-word';
+      el.textContent = item.w;
+      el.dataset.type = item.t;
+      el.dataset.word = item.w;
+      el.id = 'w-' + idx;
+      el.draggable = true;
+
+      el.addEventListener('dragstart', (e) => {
+        selectedWordEl = el;
+        e.dataTransfer.setData('text/plain', el.id);
+      });
+
+      el.addEventListener('click', () => {
+        soundPop();
+        document.querySelectorAll('.draggable-word').forEach(d => d.classList.remove('selected'));
+        if (selectedWordEl === el) {
+          selectedWordEl = null;
+        } else {
+          selectedWordEl = el;
+          el.classList.add('selected');
+        }
+      });
+
+      bank.appendChild(el);
+    });
+  }
+
+  // Setup drop events on buckets
+  document.querySelectorAll('.bucket').forEach(bucket => {
+    bucket.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      bucket.classList.add('drag-over');
+    });
+    bucket.addEventListener('dragleave', () => bucket.classList.remove('drag-over'));
+    bucket.addEventListener('drop', (e) => {
+      e.preventDefault();
+      bucket.classList.remove('drag-over');
+      const id = e.dataTransfer.getData('text/plain');
+      const el = document.getElementById(id);
+      if (el) evaluateDrop(el, bucket.dataset.type);
+    });
+  });
+
+  function handleBucketClick(targetType) {
+    if (!selectedWordEl) {
+      const fb = document.getElementById('g1-feedback');
+      fb.className = 'feedback-banner error';
+      fb.textContent = '👆 Prima clicca su una parola in alto, poi sul forziere!';
+      return;
+    }
+    evaluateDrop(selectedWordEl, targetType);
+  }
+
+  function evaluateDrop(el, targetType) {
+    const fb = document.getElementById('g1-feedback');
+    const correctType = el.dataset.type;
+    const wordText = el.dataset.word;
+
+    if (correctType === targetType) {
+      soundSuccess();
+      addScore(5);
+      const pill = document.createElement('span');
+      pill.className = 'sorted-pill';
+      pill.textContent = wordText;
+      document.getElementById('bucket-' + targetType).appendChild(pill);
+      el.remove();
+      selectedWordEl = null;
+      remainingWords--;
+
+      fb.className = 'feedback-banner success';
+      fb.textContent = `🎉 Bravissimo! "${wordText}" è proprio al posto giusto! (+5 punti)`;
+
+      if (remainingWords === 0) {
+        fb.textContent = '🏆 Fantastico! Hai smistato tutte le parole! (+10 punti bonus)';
+        addScore(10);
+        launchConfetti();
+      }
+    } else {
+      soundError();
+      g1Lives--;
+      updateG1Lives();
+      el.classList.add('shake');
+      setTimeout(() => el.classList.remove('shake'), 400);
+
+      const names = { art: 'Articoli', nom: 'Nomi', agg: 'Aggettivi', ver: 'Verbi' };
+      fb.className = 'feedback-banner error';
+      fb.textContent = `❌ Ops! "${wordText}" non va nei ${names[targetType]}. Riprova!`;
+
+      if (g1Lives <= 0) {
+        fb.textContent = '💔 Vite finite! Ripartiamo con un nuovo turno!';
+        setTimeout(initGame1, 1800);
+      }
+    }
+  }
+
+  function updateG1Lives() {
+    document.getElementById('g1-lives').textContent = '❤️'.repeat(Math.max(0, g1Lives)) + '🖤'.repeat(Math.max(0, 3 - g1Lives));
+  }
+
+  // --- GAME 2: SENTENCE DETECTIVE ---
+  const sentences = [
+    {
+      emoji: '🐶',
+      words: [
+        { w: 'Il', t: 'art' },
+        { w: 'cane', t: 'nom' },
+        { w: 'allegro', t: 'agg' },
+        { w: 'abbaia', t: 'ver' }
+      ]
+    },
+    {
+      emoji: '🦋',
+      words: [
+        { w: 'Una', t: 'art' },
+        { w: 'farfalla', t: 'nom' },
+        { w: 'colorata', t: 'agg' },
+        { w: 'vola', t: 'ver' }
+      ]
+    },
+    {
+      emoji: '🍝',
+      words: [
+        { w: 'La', t: 'art' },
+        { w: 'nonna', t: 'nom' },
+        { w: 'brava', t: 'agg' },
+        { w: 'cucina', t: 'ver' }
+      ]
+    },
+    {
+      emoji: '🚀',
+      words: [
+        { w: 'Gli', t: 'art' },
+        { w: 'astronauti', t: 'nom' },
+        { w: 'coraggiosi', t: 'agg' },
+        { w: 'partiranno', t: 'ver' }
+      ]
+    },
+    {
+      emoji: '🍦',
+      words: [
+        { w: 'I', t: 'art' },
+        { w: 'bambini', t: 'nom' },
+        { w: 'golosi', t: 'agg' },
+        { w: 'mangiano', t: 'ver' }
+      ]
+    },
+    {
+      emoji: '🦁',
+      words: [
+        { w: 'Un', t: 'art' },
+        { w: 'leone', t: 'nom' },
+        { w: 'feroce', t: 'agg' },
+        { w: 'ruggiva', t: 'ver' }
+      ]
+    }
+  ];
+
+  let currentSentenceIdx = 0;
+  let activeBrush = 'art';
+  let userTags = [];
+
+  function selectBrush(type, btn) {
+    soundPop();
+    activeBrush = type;
+    document.querySelectorAll('.brush-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function loadSentence() {
+    const s = sentences[currentSentenceIdx];
+    userTags = new Array(s.words.length).fill(null);
+    document.getElementById('g2-counter').textContent = currentSentenceIdx + 1;
+    document.getElementById('g2-emoji').textContent = s.emoji;
+    document.getElementById('g2-feedback').className = 'feedback-banner';
+    document.getElementById('g2-feedback').textContent = '';
+    document.getElementById('g2-check-btn').style.display = 'inline-flex';
+    document.getElementById('g2-next-btn').style.display = 'none';
+
+    const container = document.getElementById('g2-words');
+    container.innerHTML = '';
+    const labels = { art: 'Articolo', nom: 'Nome', agg: 'Aggettivo', ver: 'Verbo' };
+
+    s.words.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 's-word';
+      btn.innerHTML = `${item.w}<span class="mini-badge">?</span>`;
+      btn.onclick = () => {
+        soundPop();
+        userTags[idx] = activeBrush;
+        btn.className = 's-word tag-' + activeBrush;
+        btn.innerHTML = `${item.w}<span class="mini-badge">${labels[activeBrush]}</span>`;
+      };
+      container.appendChild(btn);
+    });
+  }
+
+  function checkSentence() {
+    const s = sentences[currentSentenceIdx];
+    const fb = document.getElementById('g2-feedback');
+
+    if (userTags.includes(null)) {
+      soundError();
+      fb.className = 'feedback-banner error';
+      fb.textContent = '⚠️ Colora tutte le parole della frase prima di controllare!';
+      return;
+    }
+
+    let allCorrect = true;
+    const wordBtns = document.querySelectorAll('#g2-words .s-word');
+    s.words.forEach((item, idx) => {
+      if (userTags[idx] !== item.t) {
+        allCorrect = false;
+        wordBtns[idx].classList.add('shake');
+        setTimeout(() => wordBtns[idx].classList.remove('shake'), 400);
+      }
+    });
+
+    if (allCorrect) {
+      soundSuccess();
+      addScore(15);
+      launchConfetti();
+      fb.className = 'feedback-banner success';
+      fb.textContent = '🌟 Perfetto! Hai analizzato tutta la frase senza errori! (+15 punti)';
+      document.getElementById('g2-check-btn').style.display = 'none';
+      document.getElementById('g2-next-btn').style.display = 'inline-flex';
+    } else {
+      soundError();
+      fb.className = 'feedback-banner error';
+      fb.textContent = '🤔 Qualche parola ha il colore sbagliato (guarda quelle che hanno tremato). Riprova!';
+    }
+  }
+
+  function nextSentence() {
+    currentSentenceIdx = (currentSentenceIdx + 1) % sentences.length;
+    loadSentence();
+  }
+
+  // --- GAME 3: QUIZ LAMPO ---
+  const quizQuestions = [
+    {
+      q: 'Quale tra queste parole è un AGGETTIVO qualificativo?',
+      opts: ['Tavolo', 'Morbidissimo', 'Saltare', 'Gli'],
+      ans: 1
+    },
+    {
+      q: 'Nella frase "La maestra spiega la lezione", qual è il VERBO?',
+      opts: ['La', 'maestra', 'spiega', 'lezione'],
+      ans: 2
+    },
+    {
+      q: 'Trova l'INTRUSO! Quale parola NON è un nome?',
+      opts: ['Quaderno', 'Elefante', 'Giulia', 'Correva'],
+      ans: 3
+    },
+    {
+      q: 'Quale articolo determinativo va davanti a "scoiattolo"?',
+      opts: ['Il', 'Lo', 'La', 'Gli'],
+      ans: 0
+    },
+    {
+      q: 'Che tipo di parola è "voleranno"?',
+      opts: ['Un verbo al futuro', 'Un aggettivo', 'Un nome plurale', 'Un articolo'],
+      ans: 0
+    },
+    {
+      q: 'Scegli l'aggettivo adatto per completare: "Ho bevuto una limonata _____"',
+      opts: ['fresca', 'correre', 'il', 'bicchiere'],
+      ans: 0
+    },
+    {
+      q: 'Quale di questi è un NOME PROPRIO di città?',
+      opts: ['montagna', 'fiume', 'Firenze', 'strada'],
+      ans: 2
+    },
+    {
+      q: 'Nella frase "Un piccolo gatto dorme", la parola "Un" è:',
+      opts: ['Un nome', 'Un articolo indeterminativo', 'Un verbo', 'Un aggettivo'],
+      ans: 1
+    }
+  ];
+
+  let qIdx = 0;
+
+  function loadQuiz() {
+    const item = quizQuestions[qIdx];
+    document.getElementById('g3-counter').textContent = qIdx + 1;
+    document.getElementById('g3-question').textContent = item.q;
+    document.getElementById('g3-feedback').className = 'feedback-banner';
+    document.getElementById('g3-feedback').textContent = '';
+    document.getElementById('g3-next-btn').style.display = 'none';
+
+    const optsBox = document.getElementById('g3-options');
+    optsBox.innerHTML = '';
+    item.opts.forEach((optText, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.textContent = optText;
+      btn.onclick = () => checkQuiz(i, btn);
+      optsBox.appendChild(btn);
+    });
+  }
+
+  function checkQuiz(selectedIdx, btn) {
+    const item = quizQuestions[qIdx];
+    const allBtns = document.querySelectorAll('.quiz-opt');
+    allBtns.forEach(b => b.disabled = true);
+    const fb = document.getElementById('g3-feedback');
+
+    if (selectedIdx === item.ans) {
+      soundSuccess();
+      btn.classList.add('correct');
+      addScore(10);
+      fb.className = 'feedback-banner success';
+      fb.textContent = '🎯 Risposta esatta! Sei un fulmine! (+10 punti)';
+      if (qIdx === quizQuestions.length - 1) launchConfetti();
+    } else {
+      soundError();
+      btn.classList.add('wrong');
+      allBtns[item.ans].classList.add('correct');
+      fb.className = 'feedback-banner error';
+      fb.textContent = `💡 Peccato! La risposta giusta era "${item.opts[item.ans]}".`;
+    }
+
+    document.getElementById('g3-next-btn').style.display = 'inline-flex';
+  }
+
+  function nextQuiz() {
+    qIdx = (qIdx + 1) % quizQuestions.length;
+    loadQuiz();
+  }
+
+  // Initialize games on load
+  initGame1();
+  loadSentence();
+  loadQuiz();
+</script>
+</body>
+</html>
