@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Vita sulla Terra - Storia 3ª Elementare</title>
+  <style>
+    :root {
+      --bg: #fffaf0;
+      --card: #ffffff;
+      --orange: #e65100;
+      --blue: #0277bd;
+      --green: #2e7d32;
+      --purple: #6a1b9a;
+      --text: #263238;
+      --yellow-light: #fff8e1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff6f00, #d84315);
+      color: white;
+      text-align: center;
+      padding: 2.2rem 1rem;
+      border-bottom: 6px solid #bf360c;
+    }
+
+    header .tag-top {
+      background: rgba(255,255,255,0.2);
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      margin: 0.3rem 0;
+      font-size: 2.2rem;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+    }
+
+    header p {
+      margin: 0.5rem 0 0;
+      font-size: 1.15rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #ffe082;
+      padding: 0.9rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+
+    nav a {
+      background: #0288d1;
+      color: white;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    nav a:hover {
+      background: #01579b;
+      transform: translateY(-2px);
+    }
+
+    main {
+      max-width: 920px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 1.8rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+      border-left: 9px solid var(--orange);
+    }
+
+    .card.blue { border-left-color: var(--blue); }
+    .card.green { border-left-color: var(--green); }
+    .card.purple { border-left-color: var(--purple); }
+
+    .time-badge {
+      display: inline-block;
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: 2px solid #81c784;
+      padding: 0.3rem 0.9rem;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.7rem;
+      color: var(--orange);
+    }
+
+    .card.blue h2 { color: var(--blue); }
+    .card.green h2 { color: var(--green); }
+    .card.purple h2 { color: var(--purple); }
+
+    h3 {
+      margin-top: 1.3rem;
+      margin-bottom: 0.4rem;
+      color: #37474f;
+      font-size: 1.25rem;
+    }
+
+    p, li {
+      font-size: 1.1rem;
+    }
+
+    .clil-box {
+      background: #fce4ec;
+      border: 2px dashed #d81b60;
+      border-radius: 14px;
+      padding: 0.8rem 1.2rem;
+      margin: 1rem 0;
+      display: inline-block;
+      font-weight: bold;
+      color: #880e4f;
+    }
+
+    .step-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .step-list li {
+      background: #f5f9fc;
+      border: 2px solid #bbdefb;
+      border-radius: 15px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .step-num {
+      background: #ef6c00;
+      color: white;
+      font-weight: bold;
+      min-width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .continents-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 1rem;
+    }
+
+    .continent-pill {
+      background: #e0f2f1;
+      border: 2px solid #4db6ac;
+      color: #004d40;
+      text-align: center;
+      padding: 0.6rem;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+
+    /* Gioco Metodo di Studio */
+    .game-box {
+      background: #e3f2fd;
+      border: 3px solid #1e88e5;
+      border-radius: 22px;
+      padding: 1.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .game-box h2 {
+      color: #0d47a1;
+    }
+
+    .order-item {
+      background: white;
+      border: 2px solid #90caf9;
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .order-item select {
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: bold;
+      padding: 0.4rem 0.8rem;
+      border-radius: 10px;
+      border: 2px solid #1e88e5;
+      background: #fffde7;
+      cursor: pointer;
+    }
+
+    .btn-check {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.6rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      font-family: inherit;
+      margin-top: 0.8rem;
+      box-shadow: 0 4px 0 #1b5e20;
+    }
+
+    .btn-check:hover {
+      background: #388e3c;
+    }
+
+    .btn-check:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #1b5e20;
+    }
+
+    /* Quiz */
+    .quiz-box {
+      background: #fff3e0;
+      border: 3px solid #fb8c00;
+      border-radius: 22px;
+      padding: 1.8rem;
+    }
+
+    .quiz-box h2 {
+      color: #e65100;
+    }
+
+    .question {
+      background: white;
+      border-radius: 14px;
+      padding: 1.1rem;
+      margin-bottom: 1.2rem;
+      border: 2px solid #ffe0b2;
+    }
+
+    .question p {
+      font-weight: bold;
+      margin-top: 0;
+    }
+
+    .options button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.7rem 1rem;
+      margin: 0.45rem 0;
+      border: 2px solid #cfd8dc;
+      border-radius: 10px;
+      background: #fafafa;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .options button:hover {
+      background: #e1f5fe;
+      border-color: #039be5;
+    }
+
+    .options button.correct {
+      background: #c8e6c9;
+      border-color: #2e7d32;
+      color: #1b5e20;
+      font-weight: bold;
+    }
+
+    .options button.wrong {
+      background: #ffcdd2;
+      border-color: #c62828;
+      color: #b71c1c;
+    }
+
+    .feedback {
+      font-weight: bold;
+      margin-top: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      background: #37474f;
+      color: white;
+      padding: 1.5rem;
+      margin-top: 3rem;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="tag-top">LA VITA SULLA TERRA • STORIA 3ª ELEMENTARE</div>
+    <h1>🌍 Dalla Nascita della Terra alla Pangea</h1>
+    <p>Ripassiamo insieme le pagine del libro in modo semplice e divertente!</p>
+  </header>
+
+  <nav>
+    <a href="#bigbang">💥 1. Big Bang e Sistema Solare</a>
+    <a href="#terra-oceani">🌋 2. Terra e Oceani</a>
+    <a href="#pangea">🗺️ 3. Pangea e Panthalassa</a>
+    <a href="#gioco-ordine">🔢 4. Riordina le Fasi</a>
+    <a href="#quiz">🎮 5. Quiz Finale</a>
+  </nav>
+
+  <main>
+    <!-- CAPITOLO 1 -->
+    <section id="bigbang" class="card">
+      <h2>💥 1. La nascita della Terra e il Big Bang</h2>
+      <p>L'origine del nostro pianeta non è certa perché non è possibile trovare reperti o tracce. Gli studiosi hanno elaborato diverse teorie: la più diffusa è la <strong>teoria del Big Bang</strong>.</p>
+      
+      <div class="clil-box">🇬🇧 CLIL: Big Bang ➡️ Grande scoppio</div>
+
+      <h3>✨ Il Big Bang: la nascita dell'Universo</h3>
+      <div class="time-badge">⏳ 14 miliardi di anni fa</div>
+      <p>All'inizio tutta la materia era raccolta in un unico minuscolo puntino. Circa <strong>14 miliardi di anni fa</strong>, una grande esplosione (il <strong>Big Bang</strong>) disperse tantissime piccole particelle di <strong>materia incandescente</strong> che, raffreddandosi, si unirono tra loro.</p>
+
+      <h3>☀️ La formazione del Sistema Solare</h3>
+      <div class="time-badge">⏳ 5 miliardi di anni fa</div>
+      <p>I <strong>gas</strong> e le <strong>polveri</strong> sprigionati dalla grande esplosione formarono gigantesche <strong>nubi</strong> che ruotavano su se stesse come dischi. Al centro di questi dischi si formarono il <strong>Sole</strong> e le altre stelle, mentre attorno continuarono a girare le polveri e i gas che formarono i pianeti (tra cui la Terra).</p>
+    </section>
+
+    <!-- CAPITOLO 2 -->
+    <section id="terra-oceani" class="card blue">
+      <h2>🌋 2. La formazione della Terra e degli Oceani</h2>
+
+      <h3>🔥 La formazione della Terra</h3>
+      <div class="time-badge">⏳ 4 miliardi e mezzo di anni fa</div>
+      <p>All'inizio la Terra era una <strong>sfera infuocata</strong>. Molto lentamente iniziò a raffreddarsi e a diventare solida:</p>
+      <ul>
+        <li>Si formò così la <strong>crosta terrestre</strong>, cioè lo strato più superficiale della Terra.</li>
+        <li>Sotto la crosta rimase materiale incandescente, il <strong>magma</strong>, che usciva dalle spaccature delle rocce formando i <strong>vulcani</strong>.</li>
+      </ul>
+
+      <h3>🌧️ La formazione degli oceani</h3>
+      <div class="time-badge">⏳ 4 miliardi di anni fa</div>
+      <p>Il continuo movimento del magma provocò grandi <strong>eruzioni vulcaniche</strong>:</p>
+      <ul>
+        <li>Dai vulcani uscirono gas e vapori che formarono le <strong>nuvole</strong>.</li>
+        <li>Dalle nuvole caddero <strong>lunghe piogge torrenziali</strong> che durarono per migliaia di anni.</li>
+        <li>L'acqua ricoprì gran parte della superficie terrestre: nacquero così i <strong>mari</strong> e gli <strong>oceani</strong>!</li>
+      </ul>
+    </section>
+
+    <!-- CAPITOLO 3 -->
+    <section id="pangea" class="card green">
+      <h2>🗺️ 3. Pangea e Panthalassa</h2>
+      <p>In origine, la Terra non aveva lo stesso aspetto che ha oggi! Ecco cosa è successo in <strong>3 grandi tappe</strong>:</p>
+
+      <ul class="step-list">
+        <li>
+          <div class="step-num">1</div>
+          <div>
+            <strong>Un unico blocco e un unico mare:</strong> all'inizio tutte le terre emerse erano unite in un solo grande continente chiamato <strong>Pangea</strong>, circondato da un unico grande mare chiamato <strong>Panthalassa</strong>.
+          </div>
+        </li>
+        <li>
+          <div class="step-num">2</div>
+          <div>
+            <strong>Le placche tettoniche:</strong> nel corso di milioni di anni, la Pangea iniziò a dividersi in più blocchi di terra chiamati <strong>placche tettoniche</strong>.
+          </div>
+        </li>
+        <li>
+          <div class="step-num">3</div>
+          <div>
+            <strong>La deriva dei continenti (circa 50 milioni di anni fa):</strong> i blocchi si staccarono e si allontanarono tra loro fino a raggiungere la posizione e la forma di oggi, divise nei <strong>6 continenti</strong>. Questa teoria si chiama <strong>"deriva dei continenti"</strong>.
+          </div>
+        </li>
+      </ul>
+
+      <div class="continents-grid">
+        <div class="continent-pill">🌎 America</div>
+        <div class="continent-pill">🌍 Europa</div>
+        <div class="continent-pill">🌏 Asia</div>
+        <div class="continent-pill">🌍 Africa</div>
+        <div class="continent-pill">🐧 Antartide</div>
+        <div class="continent-pill">🦘 Oceania</div>
+      </div>
+
+      <p style="margin-top: 1.2rem; background: #fff8e1; padding: 1rem; border-radius: 12px; border-left: 5px solid #ffb300;">
+        ⚠️ <strong>Lo sapevi che?</strong> Ancora oggi le placche tettoniche continuano a muoversi, spingersi e scontrarsi! Il loro movimento è lentissimo, ma quando avviene all'improvviso provoca <strong>terremoti</strong> e <strong>maremoti</strong>.
+      </p>
+    </section>
+
+    <!-- GIOCO METODO DI STUDIO (DA PAGINA 23) -->
+    <section id="gioco-ordine" class="game-box">
+      <h2>🔢 Metodo di Studio: Riordina le fasi da 1 a 6!</h2>
+      <p>Proprio come nell'esercizio del tuo libro, scegli il numero giusto (da <strong>1</strong> a <strong>6</strong>) per mettere in ordine cronologico la formazione della Terra:</p>
+
+      <div class="order-item">
+        <span>🪐 Si formano i pianeti, tra cui la Terra.</span>
+        <select id="step-pianeti">
+          <option value="">Scegli...</option>
+          <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        </select>
+      </div>
+
+      <div class="order-item">
+        <span>🌋 Dai vulcani escono gas e vapori che formano le nuvole.</span>
+        <select id="step-vulcani">
+          <option value="">Scegli...</option>
+          <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        </select>
+      </div>
+
+      <div class="order-item">
+        <span>☀️ Si forma il Sole.</span>
+        <select id="step-sole">
+          <option value="">Scegli...</option>
+          <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        </select>
+      </div>
+
+      <div class="order-item">
+        <span>🌧️ Cadono le piogge e si formano mari e oceani.</span>
+        <select id="step-oceani">
+          <option value="">Scegli...</option>
+          <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        </select>
+      </div>
+
+      <div class="order-item">
+        <span>🪨 La Terra si raffredda e si forma la crosta terrestre.</span>
+        <select id="step-crosta">
+          <option value="">Scegli...</option>
+          <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        </select>
+      </div>
+
+      <div class="order-item">
+        <span>💥 Avviene il Big Bang.</span>
+        <select id="step-bigbang">
+          <option value="">Scegli...</option>
+          <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        </select>
+      </div>
+
+      <button class="btn-check" onclick="checkOrder()">✅ Controlla l'ordine!</button>
+      <div id="order-feedback" class="feedback" style="margin-top: 1rem; font-size: 1.1rem;"></div>
+    </section>
+
+    <!-- QUIZ FINALE -->
+    <section id="quiz" class="quiz-box">
+      <h2>🎮 Mettiti alla prova! Il Quiz del Libro</h2>
+      <p>Leggi bene e clicca sulla risposta giusta:</p>
+
+      <div class="question" id="q1">
+        <p>1. Che cosa significa "Big Bang"?</p>
+        <div class="options">
+          <button onclick="checkQuiz('q1', this, false)">A) Grande oceano</button>
+          <button onclick="checkQuiz('q1', this, true)">B) Grande scoppio</button>
+          <button onclick="checkQuiz('q1', this, false)">C) Grande continente</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question" id="q2">
+        <p>2. Come si chiamava l'unico grande mare che circondava la Pangea?</p>
+        <div class="options">
+          <button onclick="checkQuiz('q2', this, true)">A) Panthalassa</button>
+          <button onclick="checkQuiz('q2', this, false)">B) Crosta terrestre</button>
+          <button onclick="checkQuiz('q2', this, false)">C) Magma</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question" id="q3">
+        <p>3. Come si chiama la teoria che spiega l'allontanamento delle placche tettoniche?</p>
+        <div class="options">
+          <button onclick="checkQuiz('q3', this, false)">A) Eruzione vulcanica</button>
+          <button onclick="checkQuiz('q3', this, false)">B) Pioggia torrenziale</button>
+          <button onclick="checkQuiz('q3', this, true)">C) Deriva dei continenti</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question" id="q4">
+        <p>4. Che cosa provoca ancora oggi il movimento improvviso delle placche tettoniche?</p>
+        <div class="options">
+          <button onclick="checkQuiz('q4', this, false)">A) La nascita di nuove stelle</button>
+          <button onclick="checkQuiz('q4', this, true)">B) Terremoti e maremoti</button>
+          <button onclick="checkQuiz('q4', this, false)">C) La formazione del Sole</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>🌟 Bravissimo! Ora prova a ripetere a voce alta quello che hai imparato! 🌟</p>
+  </footer>
+
+  <script>
+    function checkOrder() {
+      const answers = {
+        'step-bigbang': '1',
+        'step-sole': '2',
+        'step-pianeti': '3',
+        'step-crosta': '4',
+        'step-vulcani': '5',
+        'step-oceani': '6'
+      };
+
+      let correctCount = 0;
+      for (const [id, correctVal] of Object.entries(answers)) {
+        const el = document.getElementById(id);
+        if (el.value === correctVal) {
+          el.style.borderColor = '#2e7d32';
+          el.style.backgroundColor = '#c8e6c9';
+          correctCount++;
+        } else {
+          el.style.borderColor = '#c62828';
+          el.style.backgroundColor = '#ffcdd2';
+        }
+      }
+
+      const fb = document.getElementById('order-feedback');
+      if (correctCount === 6) {
+        fb.textContent = "🎉 Perfetto! Hai riordinato tutte e 6 le fasi nel modo giusto!";
+        fb.style.color = "#1b5e20";
+      } else {
+        fb.textContent = `🤔 Hai indovinato ${correctCount} fasi su 6. Controlla le caselle rosse e riprova!`;
+        fb.style.color = "#b71c1c";
+      }
+    }
+
+    function checkQuiz(qId, btn, isCorrect) {
+      const container = document.getElementById(qId);
+      const buttons = container.querySelectorAll('button');
+      const fb = container.querySelector('.feedback');
+
+      buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+
+      if (isCorrect) {
+        btn.classList.add('correct');
+        fb.textContent = "🎉 Risposta esatta! Ottimo lavoro!";
+        fb.style.color = "#1b5e20";
+      } else {
+        btn.classList.add('wrong');
+        fb.textContent = "😅 Non proprio! Rileggi il paragrafo e riprova.";
+        fb.style.color = "#b71c1c";
+      }
+    }
+  </script>
+</body>
+</html>
