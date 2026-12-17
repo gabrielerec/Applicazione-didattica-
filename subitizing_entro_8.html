@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Colpo d'Occhio — Subitizing entro l'8</title>
+  <style>
+    :root {
+      --bg: #fdf8ee;
+      --surface: #ffffff;
+      --surface-soft: #f5efe3;
+      --text: #1e293b;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --border: #e2d5c1;
+      --radius: 22px;
+      --shadow: 0 8px 24px rgba(30, 41, 59, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Verdana", "Segoe UI", Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 40px;
+      user-select: none;
+    }
+
+    header {
+      width: 100%;
+      max-width: 820px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 1rem;
+      color: #475569;
+    }
+
+    .app-card {
+      width: 100%;
+      max-width: 820px;
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Controlli superiori (per l'insegnante) */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+    }
+
+    .ctrl-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    .pill-btn {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.12s;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    /* Barra punteggio */
+    .score-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--accent-soft);
+      border: 2px solid #fcd34d;
+      border-radius: 14px;
+      padding: 10px 18px;
+      margin-bottom: 18px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #92400e;
+    }
+
+    /* Palcoscenico centrale */
+    .stage {
+      min-height: 290px;
+      background: #faf6ee;
+      border: 3px solid var(--border);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 20px;
+      padding: 20px;
+    }
+
+    .stage-message {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #475569;
+      text-align: center;
+    }
+
+    /* Griglia Ten Frame (5x2) */
+    .ten-frame {
+      display: grid;
+      grid-template-columns: repeat(5, 68px);
+      grid-template-rows: repeat(2, 68px);
+      gap: 6px;
+      background: #334155;
+      padding: 6px;
+      border-radius: 14px;
+    }
+
+    .tf-cell {
+      background: #ffffff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dot {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #e11d48;
+      box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .dot.blue {
+      background: #2563eb;
+    }
+
+    /* Configurazione Dado / Strutturata */
+    .dice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 62px);
+      grid-template-rows: repeat(3, 62px);
+      gap: 12px;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 24px;
+      border: 4px solid #334155;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    .dice-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Configurazione Libera (casuale) */
+    .scatter-area {
+      width: 100%;
+      max-width: 460px;
+      height: 230px;
+      position: relative;
+      background: #ffffff;
+      border-radius: 18px;
+      border: 3px solid #cbd5e1;
+    }
+
+    .scatter-dot {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      position: absolute;
+      transform: translate(-50%, -50%);
+      box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    /* Pulsanti azione */
+    .start-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 16px 34px;
+      border-radius: 16px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 5px 0 var(--primary-dark);
+      transition: transform 0.08s;
+    }
+
+    .start-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--primary-dark);
+    }
+
+    /* Tastierino numeri 1-8 */
+    .num-pad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .num-pad {
+        grid-template-columns: repeat(8, 1fr);
+      }
+    }
+
+    .num-btn {
+      background: #ffffff;
+      border: 3px solid #94a3b8;
+      border-radius: 16px;
+      padding: 16px 0;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 4px 0 #cbd5e1;
+      transition: all 0.1s;
+    }
+
+    .num-btn:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: var(--primary);
+    }
+
+    .num-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #cbd5e1;
+    }
+
+    .num-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .num-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+      box-shadow: 0 4px 0 #16a34a;
+      opacity: 1;
+    }
+
+    .num-btn.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: var(--red);
+      box-shadow: 0 4px 0 #dc2626;
+      opacity: 1;
+    }
+
+    .feedback {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      min-height: 36px;
+    }
+
+    .feedback.ok { color: var(--green); }
+    .feedback.err { color: var(--red); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Colpo d'Occhio (1 – 8)</h1>
+  <p>Guarda bene senza contare uno per uno… quanti sono?</p>
+</header>
+
+<div class="app-card">
+  <!-- Pannello impostazioni docente -->
+  <div class="controls">
+    <div class="ctrl-group">
+      <span class="ctrl-label">Disposizione</span>
+      <button class="pill-btn active" onclick="setMode('tenframe', this)">Tabella 5×2</button>
+      <button class="pill-btn" onclick="setMode('dice', this)">Dado</button>
+      <button class="pill-btn" onclick="setMode('scatter', this)">Sparsi</button>
+    </div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">Tempo</span>
+      <button class="pill-btn" onclick="setDuration(1000, this)">1 sec</button>
+      <button class="pill-btn active" onclick="setDuration(1800, this)">2 sec</button>
+      <button class="pill-btn" onclick="setDuration(3000, this)">3 sec</button>
+      <button class="pill-btn" onclick="setDuration(0, this)">Sempre</button>
+    </div>
+  </div>
+
+  <!-- Punteggio -->
+  <div class="score-bar">
+    <span>Giocate: <span id="rounds">0</span></span>
+    <span>Esatte: <span id="score">0</span></span>
+    <span id="streak-wrap">Serie: <span id="streak">0</span></span>
+  </div>
+
+  <!-- Palcoscenico centrale -->
+  <div class="stage" id="stage">
+    <div class="stage-message" id="stage-msg">
+      Premi <strong>MOSTRA</strong> per far apparire i pallini!
+    </div>
+    <div id="pattern-container" class="hidden"></div>
+  </div>
+
+  <!-- Pulsante principale -->
+  <div style="text-align: center; margin-bottom: 18px;">
+    <button class="start-btn" id="main-btn" onclick="startRound()">MOSTRA</button>
+    <button class="pill-btn hidden" id="peek-btn" onclick="peekAgain()" style="margin-left: 10px; padding: 14px 18px;">Rivedi</button>
+  </div>
+
+  <!-- Tastierino 1-8 -->
+  <div class="num-pad" id="num-pad"></div>
+
+  <div class="feedback" id="feedback"></div>
+</div>
+
+<script>
+  let mode = 'tenframe';
+  let duration = 1800; // ms (0 = sempre visibile)
+  let target = 0;
+  let lastTarget = 0;
+  let canAnswer = false;
+  let hideTimer = null;
+  let rounds = 0;
+  let score = 0;
+  let streak = 0;
+
+  // Configurazioni "tipo dado" (griglia 3x3) da 1 a 8
+  const diceLayouts = {
+    1: [4],
+    2: [0, 8],
+    3: [0, 4, 8],
+    4: [0, 2, 6, 8],
+    5: [0, 2, 4, 6, 8],
+    6: [0, 2, 3, 5, 6, 8],
+    7: [0, 2, 3, 4, 5, 6, 8],
+    8: [0, 1, 2, 3, 5, 6, 7, 8]
+  };
+
+  function buildNumPad() {
+    const pad = document.getElementById('num-pad');
+    let html = '';
+    for (let i = 1; i <= 8; i++) {
+      html += `<button class="num-btn" id="nbtn-${i}" onclick="checkAnswer(${i})" disabled>${i}</button>`;
+    }
+    pad.innerHTML = html;
+  }
+
+  function setMode(newMode, btn) {
+    mode = newMode;
+    btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    resetStage();
+  }
+
+  function setDuration(newDur, btn) {
+    duration = newDur;
+    btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function resetStage() {
+    clearTimeout(hideTimer);
+    canAnswer = false;
+    document.getElementById('pattern-container').classList.add('hidden');
+    document.getElementById('stage-msg').classList.remove('hidden');
+    document.getElementById('stage-msg').innerHTML = 'Premi <strong>MOSTRA</strong> per far apparire i pallini!';
+    document.getElementById('peek-btn').classList.add('hidden');
+    document.getElementById('feedback').textContent = '';
+    document.getElementById('feedback').className = 'feedback';
+    setPadEnabled(false, true);
+  }
+
+  function setPadEnabled(enabled, clearStyles = false) {
+    for (let i = 1; i <= 8; i++) {
+      const b = document.getElementById(`nbtn-${i}`);
+      b.disabled = !enabled;
+      if (clearStyles) {
+        b.classList.remove('correct', 'wrong');
+      }
+    }
+  }
+
+  function renderPattern(n) {
+    const container = document.getElementById('pattern-container');
+    container.innerHTML = '';
+
+    if (mode === 'tenframe') {
+      const grid = document.createElement('div');
+      grid.className = 'ten-frame';
+      for (let i = 0; i < 10; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'tf-cell';
+        if (i < n) {
+          const dot = document.createElement('div');
+          dot.className = 'dot' + (i >= 5 ? ' blue' : '');
+          cell.appendChild(dot);
+        }
+        grid.appendChild(cell);
+      }
+      container.appendChild(grid);
+    }
+    else if (mode === 'dice') {
+      const grid = document.createElement('div');
+      grid.className = 'dice-grid';
+      const active = diceLayouts[n];
+      for (let i = 0; i < 9; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'dice-cell';
+        if (active.includes(i)) {
+          const dot = document.createElement('div');
+          dot.className = 'dot' + (n > 5 ? ' blue' : '');
+          cell.appendChild(dot);
+        }
+        grid.appendChild(cell);
+      }
+      container.appendChild(grid);
+    }
+    else {
+      // Disposizione sparsa senza sovrapposizioni
+      const area = document.createElement('div');
+      area.className = 'scatter-area';
+      const points = [];
+      const colors = ['#e11d48', '#2563eb', '#0f766e', '#d97706'];
+      const chosenColor = colors[Math.floor(Math.random() * colors.length)];
+
+      let attempts = 0;
+      while (points.length < n && attempts < 300) {
+        attempts++;
+        const x = 14 + Math.random() * 72; // %
+        const y = 20 + Math.random() * 60; // %
+        const tooClose = points.some(p => Math.hypot(p.x - x, (p.y - y) * 0.55) < 18);
+        if (!tooClose) {
+          points.push({ x, y });
+        }
+      }
+
+      points.forEach(p => {
+        const dot = document.createElement('div');
+        dot.className = 'scatter-dot';
+        dot.style.left = `${p.x}%`;
+        dot.style.top = `${p.y}%`;
+        dot.style.background = chosenColor;
+        area.appendChild(dot);
+      });
+      container.appendChild(area);
+    }
+  }
+
+  function startRound() {
+    clearTimeout(hideTimer);
+    // Evita lo stesso numero due volte di fila
+    do {
+      target = Math.floor(Math.random() * 8) + 1;
+    } while (target === lastTarget);
+    lastTarget = target;
+
+    canAnswer = true;
+    document.getElementById('feedback').textContent = '';
+    document.getElementById('feedback').className = 'feedback';
+    setPadEnabled(true, true);
+
+    renderPattern(target);
+    showPatternTemporarily();
+  }
+
+  function showPatternTemporarily() {
+    clearTimeout(hideTimer);
+    document.getElementById('stage-msg').classList.add('hidden');
+    document.getElementById('pattern-container').classList.remove('hidden');
+    document.getElementById('peek-btn').classList.add('hidden');
+
+    if (duration > 0) {
+      hideTimer = setTimeout(() => {
+        document.getElementById('pattern-container').classList.add('hidden');
+        document.getElementById('stage-msg').classList.remove('hidden');
+        document.getElementById('stage-msg').textContent = 'Quanti erano? Scegli il numero!';
+        document.getElementById('peek-btn').classList.remove('hidden');
+      }, duration);
+    }
+  }
+
+  function peekAgain() {
+    if (canAnswer) {
+      showPatternTemporarily();
+    }
+  }
+
+  function checkAnswer(val) {
+    if (!canAnswer) return;
+    canAnswer = false;
+    clearTimeout(hideTimer);
+
+    rounds++;
+    const fb = document.getElementById('feedback');
+    const clickedBtn = document.getElementById(`nbtn-${val}`);
+    const correctBtn = document.getElementById(`nbtn-${target}`);
+
+    // Mostra sempre la soluzione visivamente per verificare insieme alla classe
+    document.getElementById('stage-msg').classList.add('hidden');
+    document.getElementById('pattern-container').classList.remove('hidden');
+    document.getElementById('peek-btn').classList.add('hidden');
+
+    setPadEnabled(false, false);
+
+    if (val === target) {
+      score++;
+      streak++;
+      clickedBtn.classList.add('correct');
+      fb.className = 'feedback ok';
+      fb.textContent = `Bravissimi! Erano proprio ${target}!`;
+    } else {
+      streak = 0;
+      clickedBtn.classList.add('wrong');
+      correctBtn.classList.add('correct');
+      fb.className = 'feedback err';
+      fb.textContent = `Quasi! Erano ${target}. Controlliamo insieme!`;
+    }
+
+    document.getElementById('rounds').textContent = rounds;
+    document.getElementById('score').textContent = score;
+    document.getElementById('streak').textContent = streak;
+    document.getElementById('main-btn').textContent = 'PROSSIMO';
+  }
+
+  // Avvio iniziale
+  buildNumPad();
+</script>
+</body>
+</html>
