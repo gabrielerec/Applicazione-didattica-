@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percorso di Studio — Concorso Dirigente Scolastico (8 Dispense)</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --ink: #222629;
+    --muted: #5a6268;
+    --border: #e3ded4;
+    --accent: #2c5247;
+    --accent-soft: #e9f0ed;
+    --terra: #9e4b36;
+    --terra-soft: #f7ece8;
+    --ok: #266a43;
+    --ok-soft: #e6f4ec;
+    --err: #a12c2c;
+    --err-soft: #fbeaea;
+    --radius: 10px;
+    --font-serif: Georgia, "Times New Roman", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .brand h1 {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    margin: 0;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .brand p {
+    margin: 0.15rem 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .progress-bar {
+    width: 160px;
+    height: 8px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .layout {
+    max-width: 1120px;
+    margin: 1.5rem auto;
+    padding: 0 1.25rem 3rem;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1.5rem;
+  }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+  nav.sidebar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.75rem;
+    height: fit-content;
+    position: sticky;
+    top: 90px;
+  }
+  @media (max-width: 860px) {
+    nav.sidebar { position: static; }
+  }
+  .nav-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding: 0.5rem 0.75rem 0.4rem;
+    font-weight: 600;
+  }
+  .nav-btn {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 0.65rem 0.75rem;
+    margin-bottom: 0.25rem;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.15s;
+  }
+  .nav-btn:hover { background: var(--bg); }
+  .nav-btn.active {
+    background: var(--accent-soft);
+    border-color: #c5d7d1;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .badge {
+    font-size: 0.72rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 99px;
+    background: var(--bg);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .badge.done {
+    background: var(--ok-soft);
+    color: var(--ok);
+    border-color: #b7dcc6;
+  }
+  main.content {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    min-height: 520px;
+  }
+  .module-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .module-kicker {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--terra);
+    font-weight: 700;
+  }
+  .module-header h2 {
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    margin: 0.2rem 0 0.25rem;
+    color: var(--ink);
+  }
+  .module-sub {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.75rem;
+  }
+  .tab-btn {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.88rem;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: inherit;
+    font-weight: 500;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    margin: 0 0 0.45rem;
+    color: var(--accent);
+  }
+  .card p, .card li {
+    font-size: 0.94rem;
+    margin: 0.25rem 0;
+    text-align: justify;
+  }
+  .card ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+  .note-box {
+    background: var(--terra-soft);
+    border-left: 4px solid var(--terra);
+    border-radius: 6px;
+    padding: 0.85rem 1.1rem;
+    margin-top: 1rem;
+    font-size: 0.92rem;
+  }
+  .flashcard {
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .flashcard:hover { border-color: var(--accent); }
+  .flashcard.flipped {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .fc-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+  }
+  .fc-text {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    max-width: 580px;
+    color: var(--ink);
+  }
+  .fc-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    gap: 0.5rem;
+  }
+  .btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem 0.95rem;
+    font-size: 0.88rem;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .btn:hover { background: var(--bg); }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #224138; }
+  .btn-done {
+    background: var(--ok-soft);
+    border-color: #a9d5ba;
+    color: var(--ok);
+  }
+  .quiz-q {
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.2rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .quiz-q h4 {
+    margin: 0 0 0.7rem;
+    font-size: 0.98rem;
+    font-family: var(--font-serif);
+  }
+  .opt-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.55rem 0.85rem;
+    margin-bottom: 0.45rem;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .opt-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+  .opt-btn.wrong { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+  .quiz-expl {
+    margin-top: 0.55rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding-top: 0.45rem;
+    border-top: 1px dashed var(--border);
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Concorso Dirigente Scolastico — Percorso Completo</h1>
+      <p>8 Dispense &bull; 8 Raccolte di Articoli Chiave &bull; Flashcard &amp; Quiz di verifica</p>
+    </div>
+    <div class="progress-wrap">
+      <span id="progress-label">0 / 8 completate</span>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Dispense">
+    <div class="nav-title">Le 8 Dispense</div>
+    <div id="nav-list"></div>
+  </nav>
+
+  <main class="content">
+    <div class="module-header">
+      <div>
+        <div class="module-kicker" id="mod-kicker">Dispensa 1</div>
+        <h2 id="mod-title"></h2>
+        <p class="module-sub" id="mod-sub"></p>
+      </div>
+      <button class="btn" id="btn-mark-done" onclick="toggleDone()">Segna come studiata</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="setTab('dispensa')" id="tab-dispensa">Sintesi Dispensa</button>
+      <button class="tab-btn" onclick="setTab('articoli')" id="tab-articoli">Articoli Chiave</button>
+      <button class="tab-btn" onclick="setTab('flashcards')" id="tab-flashcards">Flashcard</button>
+      <button class="tab-btn" onclick="setTab('quiz')" id="tab-quiz">Verifica (Quiz)</button>
+    </div>
+
+    <div id="panel-dispensa"></div>
+    <div id="panel-articoli" class="hidden"></div>
+    <div id="panel-flashcards" class="hidden">
+      <div class="flashcard" id="flashcard-box" onclick="flipCard()">
+        <div class="fc-label" id="fc-side">DOMANDA</div>
+        <div class="fc-text" id="fc-text"></div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn" onclick="prevCard()">&larr; Precedente</button>
+        <span id="fc-counter" style="font-size:0.85rem;color:var(--muted);">1 / 3</span>
+        <button class="btn btn-primary" onclick="nextCard()">Successiva &rarr;</button>
+      </div>
+    </div>
+    <div id="panel-quiz" class="hidden"></div>
+  </main>
+</div>
+
+<script>
+const MODULES = [
+  {
+    id: 1,
+    short: "Costituzione & Autonomia",
+    title: "Costituzione, Principi della PA e Autonomia Scolastica",
+    sub: "Costituzione (Artt. 3, 33, 34, 97), L. 59/1997 (Bassanini) e D.P.R. 275/1999",
+    dispensa: [
+      { h: "Ratio storica e costituzionale", p: "La scuola repubblicana supera la struttura centralizzata e uniforme del passato per garantire il pieno sviluppo della persona umana (Art. 3 Cost.) e la libertà di insegnamento (Art. 33 Cost.). L'autonomia scolastica, inaugurata dalla L. 59/1997 e regolata dal D.P.R. 275/1999, è una autonomia funzionale: non separa la scuola dallo Stato, ma le affida la libertà di progettare il proprio curricolo per rispondere ai bisogni del territorio." },
+      { h: "I tre pilastri dell'autonomia (D.P.R. 275/1999)", list: [
+        "Autonomia didattica: flessibilità oraria, articolazione modulare dei gruppi classe, personalizzazione dei percorsi.",
+        "Autonomia organizzativa: adattamento del calendario scolastico, impiego flessibile dei docenti, orario complessivo nel rispetto del monte ore annuale.",
+        "Autonomia di ricerca, sperimentazione e sviluppo: formazione del personale, innovazione metodologica e reti di scuole."
+      ]},
+      { h: "Il ruolo del Dirigente Scolastico", p: "Il DS è il garante dell'equilibrio tra unità nazionale (Indicazioni Nazionali, livelli essenziali delle prestazioni) e flessibilità autonoma dell'istituto, assicurando buon andamento e imparzialità della PA (Art. 97 Cost.)." }
+    ],
+    articoli: [
+      { h: "Costituzione — Artt. 3, 33, 34 e 97", list: [
+        "Art. 3: uguaglianza formale e sostanziale; compito della Repubblica di rimuovere gli ostacoli.",
+        "Art. 33: libertà di arte, scienza e insegnamento; norme generali sull'istruzione statale.",
+        "Art. 34: la scuola è aperta a tutti; istruzione inferiore obbligatoria e gratuita per almeno 8 anni.",
+        "Art. 97: buon andamento e imparzialità dell'amministrazione."
+      ]},
+      { h: "L. 59/1997 (Art. 21) e D.P.R. 275/1999", p: "L'Art. 21 della Legge Bassanini attribuisce personalità giuridica e autonomia alle scuole. Il D.P.R. 275/1999 disciplina autonomia didattica (Art. 4), organizzativa (Art. 5), di ricerca (Art. 6) e reti di scuole (Art. 7)." }
+    ],
+    note: "Per l'orale: collega sempre l'Art. 33 (libertà d'insegnamento) all'Art. 3 (uguaglianza sostanziale) e all'Art. 97 (buon andamento). L'autonomia non è arbitrio, è responsabilità verso il successo formativo.",
+    flashcards: [
+      { q: "Quali sono i tre pilastri dell'autonomia scolastica nel D.P.R. 275/1999?", a: "Autonomia didattica (Art. 4), autonomia organizzativa (Art. 5) e autonomia di ricerca, sperimentazione e sviluppo (Art. 6)." },
+      { q: "Che cosa garantisce l'Art. 97 della Costituzione?", a: "Il principio di buon andamento e imparzialità della Pubblica Amministrazione." },
+      { q: "Quale legge ha introdotto l'autonomia scolastica e la personalità giuridica delle scuole?", a: "La Legge 15 marzo 1997, n. 59 (Legge Bassanini), in particolare l'Art. 21." }
+    ],
+    quiz: [
+      { q: "Quale articolo della Costituzione sancisce che la scuola è aperta a tutti?", opts: ["Art. 33", "Art. 34", "Art. 97", "Art. 117"], ans: 1, expl: "L'Art. 34 della Costituzione stabilisce l'apertura della scuola a tutti e il diritto-dovere all'istruzione." },
+      { q: "Nel D.P.R. 275/1999, l'adattamento del calendario scolastico rientra nell'autonomia:", opts: ["Didattica", "Organizzativa", "Finanziaria", "Contabile"], ans: 1, expl: "L'Art. 5 del D.P.R. 275/1999 include l'adattamento del calendario nell'autonomia organizzativa." }
+    ]
+  },
+  {
+    id: 2,
+    short: "Procedimento & L. 241/90",
+    title: "Il Procedimento Amministrativo e la Legge 241/1990",
+    sub: "L. 241/1990: principi, motivazione, responsabile del procedimento e accesso documentale",
+    dispensa: [
+      { h: "Dalla PA autoritaria alla casa di vetro", p: "Con la Legge 241/1990 il cittadino smette di essere suddito e diventa interlocutore attivo del procedimento amministrativo. Ogni atto della scuola (determina, delibera, decreto, non ammissione) deve rispettare i principi di economicità, efficacia, imparzialità, pubblicità e trasparenza." },
+      { h: "Le fasi del procedimento", list: [
+        "Iniziativa (di parte o d'ufficio).",
+        "Istruttoria (acquisizione fatti, pareri, documenti guidata dal Responsabile del Procedimento).",
+        "Decisoria (adozione del provvedimento motivato).",
+        "Integrativa dell'efficacia (pubblicazione, notifica, controllo)."
+      ]},
+      { h: "Accesso documentale (Art. 22)", p: "Il diritto di accesso agli atti nella L. 241/1990 spetta solo a chi dimostri un interesse diretto, concreto e attuale e richiede una specifica motivazione." }
+    ],
+    articoli: [
+      { h: "Artt. 1, 2, 3 e 6 della L. 241/1990", list: [
+        "Art. 1: principi generali (economicità, efficacia, imparzialità, pubblicità, trasparenza).",
+        "Art. 2: obbligo di conclusione espressa del procedimento (termine generale 30 giorni).",
+        "Art. 3: obbligo di motivazione di ogni provvedimento amministrativo (presupposti di fatto e ragioni giuridiche).",
+        "Art. 6: compiti del Responsabile del Procedimento (RUP)."
+      ]},
+      { h: "Artt. 6-bis e 22 della L. 241/1990", p: "L'Art. 6-bis impone l'astensione in caso di conflitto di interessi (anche potenziale). L'Art. 22 disciplina l'accesso documentale ordinario (interesse qualificato + motivazione)." }
+    ],
+    note: "Quando in una prova pratica viene impugnato uno scrutinio o una non ammissione, richiama sempre l'Art. 3 (obbligo di motivazione) e l'Art. 22 (diritto di accesso ai verbali).",
+    flashcards: [
+      { q: "Qual è il termine generale di conclusione del procedimento amministrativo ex Art. 2 L. 241/1990?", a: "30 giorni (salvo diverso termine stabilito da legge o regolamento)." },
+      { q: "Cosa deve contenere la motivazione di un provvedimento (Art. 3 L. 241/1990)?", a: "I presupposti di fatto e le ragioni giuridiche che hanno determinato la decisione in relazione alle risultanze dell'istruttoria." },
+      { q: "Chi può esercitare l'accesso documentale ex Art. 22 L. 241/1990?", a: "Chiunque abbia un interesse diretto, concreto e attuale corrispondente a una situazione giuridicamente tutelata." }
+    ],
+    quiz: [
+      { q: "Quale articolo della L. 241/1990 impone l'astensione in caso di conflitto di interessi?", opts: ["Art. 2", "Art. 3", "Art. 6-bis", "Art. 22"], ans: 2, expl: "L'Art. 6-bis, introdotto dalla L. 190/2012, prevede l'obbligo di astensione e segnalazione del conflitto, anche potenziale." },
+      { q: "La richiesta di accesso documentale ex L. 241/1990 deve essere motivata?", opts: ["Sì, sempre", "No, mai", "Solo per i docenti", "Solo oltre i 30 giorni"], ans: 0, expl: "A differenza dell'accesso civico (D.Lgs. 33/2013), l'accesso documentale richiede sempre motivazione e interesse qualificato." }
+    ]
+  },
+  {
+    id: 3,
+    short: "Organi Collegiali & TU 297/94",
+    title: "Gli Organi Collegiali della Scuola e il Testo Unico",
+    sub: "D.Lgs. 297/1994 (Testo Unico Istruzione): Collegio Docenti, Consiglio di Istituto, Consigli di Classe",
+    dispensa: [
+      { h: "La democrazia scolastica", p: "Il Testo Unico dell'Istruzione (D.Lgs. 297/1994) recepisce i Decreti Delegati del 1974 e istituisce il governo collegiale della scuola, distinguendo nettamente le competenze tecnico-didattiche (docenti) da quelle gestionali e di indirizzo generale (componente genitori/studenti/ATA)." },
+      { h: "Riparto di competenze", list: [
+        "Collegio dei Docenti (Art. 7): potere deliberante in materia di funzionamento didattico, elabora il PTOF, adotta libri di testo, definisce criteri di valutazione.",
+        "Consiglio di Istituto (Art. 10): indirizzo economico e regolamentare, approva il PTOF, il Programma Annuale e il Regolamento d'Istituto.",
+        "Consigli di Classe / Interclasse / Intersezione (Art. 5): progettazione didattica di classe, valutazione periodica e finale, provvedimenti disciplinari fino a 15 giorni."
+      ]},
+      { h: "Il ruolo del Dirigente Scolastico", p: "Il DS presiede il Collegio dei Docenti e i Consigli di Classe, è membro di diritto della Giunta Esecutiva e partecipa al Consiglio di Istituto (presieduto invece da un genitore)." }
+    ],
+    articoli: [
+      { h: "D.Lgs. 297/1994 — Artt. 5, 7, 8 e 10", list: [
+        "Art. 5: Consigli di intersezione, interclasse e classe.",
+        "Art. 7: Collegio dei Docenti (presieduto dal DS).",
+        "Art. 8 e 10: Consiglio di Circolo o di Istituto (presieduto da un rappresentante dei genitori) e Giunta Esecutiva."
+      ]}
+    ],
+    note: "Non sbagliare mai all'orale: il Consiglio di Istituto è presieduto da un genitore, non dal DS. Il DS presiede il Collegio dei Docenti, i Consigli di Classe e la Giunta Esecutiva.",
+    flashcards: [
+      { q: "Chi presiede il Consiglio di Istituto?", a: "Uno dei rappresentanti dei genitori, eletto a maggioranza assoluta tra i membri della componente genitori." },
+      { q: "Quale organo elabora il PTOF e quale lo approva?", a: "Il Collegio dei Docenti elabora il PTOF (sulla base dell'Atto di Indirizzo del DS); il Consiglio di Istituto lo approva." },
+      { q: "Chi presiede la Giunta Esecutiva?", a: "Il Dirigente Scolastico (con il DSGA che svolge funzioni di segretario)." }
+    ],
+    quiz: [
+      { q: "L'adozione dei libri di testo rientra nella competenza del:", opts: ["Dirigente Scolastico", "Collegio dei Docenti", "Consiglio di Istituto", "DSGA"], ans: 1, expl: "Ai sensi dell'Art. 7 D.Lgs. 297/1994, il Collegio dei Docenti delibera l'adozione dei libri di testo." },
+      { q: "Quale organo approva il Programma Annuale e il Regolamento d'Istituto?", opts: ["Giunta Esecutiva", "Collegio dei Docenti", "Consiglio di Istituto", "Consiglio di Classe"], ans: 2, expl: "Il Consiglio di Istituto approva gli atti generali economico-regolamentari (Art. 10)." }
+    ]
+  },
+  {
+    id: 4,
+    short: "Dirigenza & D.Lgs. 165/01",
+    title: "Il Dirigente Scolastico e il Pubblico Impiego",
+    sub: "D.Lgs. 165/2001 (Art. 25), responsabilità dirigenziale, potere disciplinare e D.P.R. 62/2013",
+    dispensa: [
+      { h: "La dirigenza scolastica come dirigenza autonoma", p: "Con il D.Lgs. 165/2001 (Art. 25) il Preside diventa Dirigente Scolastico: ha la legale rappresentanza dell'istituto, la gestione unitaria e i poteri di direzione, coordinamento e valorizzazione delle risorse umane." },
+      { h: "Separazione politica / gestione e potere disciplinare", list: [
+        "Al DS spettano la gestione finanziaria, tecnica e amministrativa e la titolarità delle relazioni sindacali di istituto.",
+        "In materia disciplinare (Art. 55-bis), il DS è competente per le infrazioni di minore gravità (dal rimprovero verbale fino alla sospensione dal servizio fino a 10 giorni).",
+        "Le infrazioni più gravi competono all'Ufficio per i Procedimenti Disciplinari (UPD) presso l'USR."
+      ]},
+      { h: "Codice di Comportamento (D.P.R. 62/2013)", p: "Disciplina i doveri di diligenza, lealtà, imparzialità e buona condotta dei dipendenti pubblici, aggiornato alle recenti norme sull'uso dei social media e dei sistemi informatici." }
+    ],
+    articoli: [
+      { h: "D.Lgs. 165/2001 — Artt. 25 e 55-bis", list: [
+        "Art. 25: Dirigenti delle istituzioni scolastiche (rappresentanza legale, gestione risorse, risultati).",
+        "Art. 55-bis: forme e termini del procedimento disciplinare (confine DS / UPD)."
+      ]}
+    ],
+    note: "Ricorda la soglia disciplinare netta: fino a 10 giorni di sospensione decide il DS; oltre i 10 giorni decide l'UPD dell'USR.",
+    flashcards: [
+      { q: "Qual è l'articolo del D.Lgs. 165/2001 dedicato al Dirigente Scolastico?", a: "L'Articolo 25." },
+      { q: "Qual è il limite della competenza disciplinare del Dirigente Scolastico?", a: "Infrazioni punibili con sanzioni inferiori alla sospensione superiore a 10 giorni (oltre i 10 giorni è competente l'UPD)." }
+    ],
+    quiz: [
+      { q: "La legale rappresentanza dell'istituzione scolastica spetta al:", opts: ["DSGA", "Presidente del CdI", "Dirigente Scolastico", "USR"], ans: 2, expl: "L'Art. 25, c. 2 del D.Lgs. 165/2001 attribuisce al DS la legale rappresentanza dell'istituzione scolastica." },
+      { q: "Chi è competente per una sanzione disciplinare di sospensione dal servizio di 15 giorni?", opts: ["Dirigente Scolastico", "UPD presso l'USR", "Collegio dei Docenti", "Consiglio di Istituto"], ans: 1, expl: "Oltre i 10 giorni di sospensione la competenza passa all'Ufficio per i Procedimenti Disciplinari (UPD)." }
+    ]
+  },
+  {
+    id: 5,
+    short: "Inclusione & Sicurezza",
+    title: "Inclusione Scolastica, Bisogni Educativi e Sicurezza",
+    sub: "L. 104/1992, L. 170/2010 (DSA), D.Lgs. 66/2017 e D.Lgs. 81/2008 (Sicurezza)",
+    dispensa: [
+      { h: "Dall'integrazione all'inclusione", p: "La scuola italiana non si limita ad accogliere l'alunno con disabilità o BES, ma adatta l'ambiente, la didattica e l'organizzazione. I riferimenti chiave sono la L. 104/1992 (disabilità), la L. 170/2010 (DSA) e il D.Lgs. 66/2017 (nuovo PEI su base ICF)." },
+      { h: "I documenti e gli organi dell'inclusione", list: [
+        "PEI (Piano Educativo Individualizzato): elaborato dal GLO (Gruppo di Lavoro Operativo) per alunni con disabilità (L. 104/92).",
+        "PDP (Piano Didattico Personalizzato): elaborato dal team docenti / Consiglio di Classe per alunni con DSA (L. 170/10) o altri BES.",
+        "PI (Piano per l'Inclusione): parte integrante del PTOF, predisposto dal GLI (Gruppo di Lavoro per l'Inclusione)."
+      ]},
+      { h: "Sicurezza a scuola (D.Lgs. 81/2008)", p: "Il DS è il Datore di Lavoro ai fini della sicurezza: elabora il DVR (Documento di Valutazione dei Rischi), nomina il RSPP e il Medico Competente, organizza la formazione e gestisce gli addetti alle emergenze." }
+    ],
+    articoli: [
+      { h: "Norme chiave su Inclusione e Sicurezza", list: [
+        "L. 104/1992 (Artt. 12–16): diritto all'educazione e all'istruzione e integrazione scolastica.",
+        "L. 170/2010: tutela dei Disturbi Specifici dell'Apprendimento (dislessia, disgrafia, disortografia, discalculia).",
+        "D.Lgs. 66/2017: inclusione scolastica, GLO, GLI e PEI su modello ICF.",
+        "D.Lgs. 81/2008 (Artt. 17–18): obblighi non delegabili del datore di lavoro (DVR e nomina RSPP)."
+      ]}
+    ],
+    note: "Due obblighi non delegabili dal DS come Datore di Lavoro (Art. 17 D.Lgs. 81/2008): valutazione di tutti i rischi con elaborazione del DVR e designazione del RSPP.",
+    flashcards: [
+      { q: "Qual è la differenza tra GLO e GLI?", a: "Il GLO elabora il PEI del singolo alunno con disabilità; il GLI opera a livello di istituto e predispone il Piano per l'Inclusione (PI)." },
+      { q: "Quali sono i due obblighi non delegabili del DS nel D.Lgs. 81/2008?", a: "La valutazione dei rischi con elaborazione del DVR e la designazione del RSPP." }
+    ],
+    quiz: [
+      { q: "Per un alunno con diagnosi di DSA (L. 170/2010) si redige:", opts: ["Il PEI", "Il PDP", "Il DVR", "Il RAV"], ans: 1, expl: "Il Piano Didattico Personalizzato (PDP) è lo strumento per DSA e altri BES; il PEI è riservato alla L. 104/1992." },
+      { q: "Quale figura deve essere obbligatoriamente nominata dal DS (non delegabile) per la sicurezza?", opts: ["DPO", "RSPP", "RPCT", "Presidente CdI"], ans: 1, expl: "Art. 17 D.Lgs. 81/2008: valutazione rischi (DVR) e designazione del RSPP sono obblighi non delegabili." }
+    ]
+  },
+  {
+    id: 6,
+    short: "Valutazione, Disciplina & Orientamento",
+    title: "Valutazione, Disciplina degli Alunni e Orientamento",
+    sub: "D.Lgs. 62/2017, D.P.R. 249/1998 (Statuto Studenti) e D.M. 328/2022",
+    dispensa: [
+      { h: "Valutazione formativa (D.Lgs. 62/2017)", list: [
+        "Finalità formativa ed educativa: documenta lo sviluppo dell'identità personale e promuove l'autovalutazione.",
+        "Scuola primaria: giudizi descrittivi correlati agli obiettivi; non ammissione solo in casi eccezionali e all'unanimità.",
+        "Secondaria I grado: voti in decimi, validità anno min. 3/4 monte ore, prove INVALSI requisito di ammissione."
+      ]},
+      { h: "Disciplina e Statuto degli Studenti (D.P.R. 249/1998)", list: [
+        "Finalità educativa, temporaneità, proporzionalità e contraddittorio preventivo.",
+        "Nessuna infrazione disciplinare connessa al comportamento può influire sulla valutazione del profitto.",
+        "Sospensione ≤ 15 giorni: Consiglio di Classe. Oltre 15 giorni: Consiglio di Istituto.",
+        "Organo di Garanzia interno (pres. DS): ricorso entro 15 giorni, decisione entro 10 giorni."
+      ]},
+      { h: "Orientamento (D.M. 328/2022)", p: "Almeno 30 ore annue di orientamento formativo nelle secondarie, figure di Docente Tutor e Orientatore nel secondo ciclo ed E-Portfolio personale sulla Piattaforma Unica." }
+    ],
+    articoli: [
+      { h: "D.Lgs. 62/2017 & D.P.R. 249/1998", list: [
+        "D.Lgs. 62/2017 Artt. 1, 2, 5 (3/4 monte ore) e 6 (ammissione primo ciclo).",
+        "D.P.R. 249/1998 Art. 4 (principi e competenze), Art. 5 (termini 15–10 Organo di Garanzia) e Art. 5-bis (Patto di Corresponsabilità)."
+      ]}
+    ],
+    note: "Memorizza la coppia 15–10 dell'Art. 5 D.P.R. 249/1998 (15 giorni per ricorrere, 10 per decidere) e la regola d'oro: il comportamento non abbassa mai il voto di profitto.",
+    flashcards: [
+      { q: "Quali sono i termini per ricorrere e decidere davanti all'Organo di Garanzia?", a: "15 giorni dalla sanzione per presentare il ricorso; 10 giorni per la decisione dell'Organo di Garanzia." },
+      { q: "Chi delibera una sospensione disciplinare superiore a 15 giorni?", a: "Il Consiglio di Istituto (fino a 15 giorni decide il Consiglio di Classe)." },
+      { q: "Quante ore minime annue prevede il D.M. 328/2022 per i moduli di orientamento?", a: "Almeno 30 ore per anno scolastico." }
+    ],
+    quiz: [
+      { q: "Un'infrazione disciplinare può abbassare il voto di matematica?", opts: ["Sì, se grave", "No, mai (Art. 4 c. 3 D.P.R. 249/98)", "Solo con delibera del DS", "Solo alle superiori"], ans: 1, expl: "L'Art. 4, comma 3 dello Statuto vieta che le infrazioni comportamentali influiscano sul profitto." },
+      { q: "Per la validità dell'anno nella scuola secondaria è richiesta la frequenza di almeno:", opts: ["Metà del monte ore", "Due terzi", "Tre quarti", "Quattro quinti"], ans: 2, expl: "Art. 5 D.Lgs. 62/2017: almeno tre quarti del monte ore annuale personalizzato, salve deroghe del Collegio." }
+    ]
+  },
+  {
+    id: 7,
+    short: "Privacy, Trasparenza & Anticorruzione",
+    title: "Privacy, Trasparenza e Anticorruzione nella Scuola",
+    sub: "GDPR (Reg. UE 2016/679), D.Lgs. 33/2013 e Legge 190/2012",
+    dispensa: [
+      { h: "GDPR nella scuola (Reg. UE 2016/679)", list: [
+        "Titolare: istituzione scolastica (rappresentata dal DS). DPO/RPD: obbligatorio per tutte le scuole pubbliche.",
+        "Principi chiave: minimizzazione, finalità, esattezza, integrità/riservatezza e accountability.",
+        "Data Breach (Art. 33): notifica al Garante Privacy senza ingiustificato ritardo e comunque entro 72 ore."
+      ]},
+      { h: "Trasparenza e Accesso Civico (D.Lgs. 33/2013)", list: [
+        "Sezione 'Amministrazione Trasparente' sul sito web istituzionale.",
+        "Accesso civico semplice (Art. 5, c. 1): chiunque, senza motivazione, per atti obbligatori omessi.",
+        "Accesso civico generalizzato FOIA (Art. 5, c. 2): chiunque, senza motivazione, con limiti privacy ex Art. 5-bis."
+      ]},
+      { h: "Anticorruzione (L. 190/2012)", p: "ANAC vigila a livello nazionale; nelle scuole il RPCT è il Direttore Generale dell'USR, mentre il DS attua le misure nell'istituto (conflitti di interesse, codice di comportamento, whistleblowing ex D.Lgs. 24/2023)." }
+    ],
+    articoli: [
+      { h: "GDPR, D.Lgs. 33/2013 e L. 190/2012", list: [
+        "GDPR: Art. 5 (principi), Art. 9 (dati particolari/salute), Art. 33 (72 ore data breach), Art. 37 (DPO obbligatorio).",
+        "D.Lgs. 33/2013: Art. 5 (accesso civico semplice e generalizzato) e Art. 5-bis (limiti privacy).",
+        "L. 190/2012: Art. 1 (ANAC/RPCT) e c. 41 (introduce Art. 6-bis L. 241/1990)."
+      ]}
+    ],
+    note: "La scuola statale non chiede il consenso per i trattamenti istituzionali obbligatori (iscrizioni, scrutini, inclusione), e deve sempre bilanciare trasparenza e minimizzazione dei dati.",
+    flashcards: [
+      { q: "Entro quanto tempo va notificato un Data Breach al Garante Privacy?", a: "Entro 72 ore dal momento in cui il Titolare ne è venuto a conoscenza (Art. 33 GDPR)." },
+      { q: "Chi svolge il ruolo di RPCT per le istituzioni scolastiche?", a: "Il Direttore Generale dell'USR a livello regionale, con il DS referente attuativo nella scuola." }
+    ],
+    quiz: [
+      { q: "Quale forma di accesso riguarda dati ulteriori rispetto a quelli obbligatori, senza necessità di motivazione?", opts: ["Accesso documentale (L. 241/90)", "Accesso civico semplice", "Accesso civico generalizzato (FOIA)", "Nessuna"], ans: 2, expl: "L'Art. 5, c. 2 del D.Lgs. 33/2013 disciplina il FOIA (senza motivazione, con limiti privacy ex Art. 5-bis)." },
+      { q: "La nomina del DPO nelle scuole statali è:", opts: ["Facoltativa", "Obbligatoria (Art. 37 GDPR)", "Solo nelle superiori", "Solo sopra 1000 alunni"], ans: 1, expl: "L'Art. 37 GDPR impone a tutti gli organismi pubblici di designare un DPO." }
+    ]
+  },
+  {
+    id: 8,
+    short: "SNV, RAV & PTOF",
+    title: "Autovalutazione, Miglioramento e SNV",
+    sub: "D.P.R. 80/2013 (Sistema Nazionale di Valutazione) e L. 107/2015 (PTOF)",
+    dispensa: [
+      { h: "I tre soggetti del SNV (D.P.R. 80/2013)", list: [
+        "INVALSI: coordinamento, indicatori, prove standardizzate nazionali e dati per il RAV.",
+        "INDIRE: supporto metodologico e ricerca didattica per i Piani di Miglioramento.",
+        "Contingente Ispettivo: dirigenza tecnica che guida i Nuclei di Valutazione Esterna (NEV)."
+      ]},
+      { h: "Le 4 fasi del ciclo di valutazione (Art. 6)", list: [
+        "1. Autovalutazione: Rapporto di Autovalutazione (RAV) redatto da DS + NIV.",
+        "2. Valutazione esterna: condotta dai NEV su campione o criticità.",
+        "3. Azioni di miglioramento: Piano di Miglioramento (PdM) integrato nel PTOF.",
+        "4. Rendicontazione sociale: pubblicazione dei risultati su Scuola in Chiaro."
+      ]},
+      { h: "Il triangolo del PTOF (L. 107/2015, Art. 1 c. 12–17)", p: "Il Dirigente Scolastico emana l'Atto di Indirizzo; il Collegio dei Docenti elabora il PTOF; il Consiglio di Istituto lo approva (entro ottobre dell'anno precedente al triennio, rivedibile ogni anno)." }
+    ],
+    articoli: [
+      { h: "D.P.R. 80/2013 e L. 107/2015", list: [
+        "D.P.R. 80/2013 Art. 2 (soggetti del SNV) e Art. 6 (4 fasi del procedimento).",
+        "L. 107/2015 Art. 1 commi 12–17 (PTOF triennale e riparto competenze DS / Collegio / CdI)."
+      ]}
+    ],
+    note: "Non confondere INVALSI (valutazione/dati) con INDIRE (supporto/innovazione). Ricorda i tre verbi del PTOF: DS indirizza, Collegio elabora, CdI approva.",
+    flashcards: [
+      { q: "Quali sono le 4 fasi dell'Art. 6 D.P.R. 80/2013?", a: "1. Autovalutazione (RAV), 2. Valutazione esterna (NEV), 3. Azioni di miglioramento (PdM), 4. Rendicontazione sociale." },
+      { q: "Qual è la differenza di ruolo tra INVALSI e INDIRE?", a: "INVALSI valuta e fornisce indicatori/dati; INDIRE supporta metodologicamente le scuole nei Piani di Miglioramento." }
+    ],
+    quiz: [
+      { q: "Chi redige il Rapporto di Autovalutazione (RAV)?", opts: ["L'INVALSI", "Il DS con il NIV", "Il Consiglio di Istituto da solo", "Il Sindaco"], ans: 1, expl: "Il RAV è elaborato dal Dirigente Scolastico con il supporto del Nucleo Interno di Valutazione (NIV)." },
+      { q: "Quale ente del SNV supporta le scuole nella realizzazione dei Piani di Miglioramento?", opts: ["ANAC", "INDIRE", "Garante Privacy", "ARAN"], ans: 1, expl: "Ai sensi del D.P.R. 80/2013, l'INDIRE offre supporto metodologico e di ricerca per il miglioramento." }
+    ]
+  }
+];
+
+let state = {
+  modIdx: 0,
+  tab: 'dispensa',
+  fcIdx: 0,
+  flipped: false,
+  done: JSON.parse(localStorage.getItem('ds_done_mods') || '[]')
+};
+
+function saveDone() {
+  localStorage.setItem('ds_done_mods', JSON.stringify(state.done));
+  updateProgress();
+}
+
+function updateProgress() {
+  const count = state.done.length;
+  document.getElementById('progress-label').textContent = count + ' / ' + MODULES.length + ' completate';
+  document.getElementById('progress-fill').style.width = ((count / MODULES.length) * 100) + '%';
+}
+
+function renderNav() {
+  const el = document.getElementById('nav-list');
+  el.innerHTML = MODULES.map((m, i) => {
+    const isDone = state.done.includes(m.id);
+    const active = i === state.modIdx ? 'active' : '';
+    return `<button class="nav-btn ${active}" onclick="selectMod(${i})">
+      <span><strong>${m.id}.</strong> ${m.short}</span>
+      <span class="badge ${isDone ? 'done' : ''}">${isDone ? 'Fatto' : 'Da fare'}</span>
+    </button>`;
+  }).join('');
+}
+
+function selectMod(i) {
+  state.modIdx = i;
+  state.fcIdx = 0;
+  state.flipped = false;
+  renderAll();
+}
+
+function setTab(t) {
+  state.tab = t;
+  ['dispensa', 'articoli', 'flashcards', 'quiz'].forEach(k => {
+    document.getElementById('tab-' + k).classList.toggle('active', k === t);
+    document.getElementById('panel-' + k).classList.toggle('hidden', k !== t);
+  });
+}
+
+function toggleDone() {
+  const id = MODULES[state.modIdx].id;
+  if (state.done.includes(id)) {
+    state.done = state.done.filter(x => x !== id);
+  } else {
+    state.done.push(id);
+  }
+  saveDone();
+  renderNav();
+  renderDoneBtn();
+}
+
+function renderDoneBtn() {
+  const id = MODULES[state.modIdx].id;
+  const btn = document.getElementById('btn-mark-done');
+  if (state.done.includes(id)) {
+    btn.textContent = '✓ Studiata';
+    btn.className = 'btn btn-done';
+  } else {
+    btn.textContent = 'Segna come studiata';
+    btn.className = 'btn';
+  }
+}
+
+function renderCards(items) {
+  return items.map(it => {
+    let body = it.p ? `<p>${it.p}</p>` : '';
+    if (it.list) body += '<ul>' + it.list.map(li => `<li>${li}</li>`).join('') + '</ul>';
+    return `<div class="card"><h3>${it.h}</h3>${body}</div>`;
+  }).join('');
+}
+
+function renderFlashcard() {
+  const m = MODULES[state.modIdx];
+  const fc = m.flashcards[state.fcIdx];
+  const box = document.getElementById('flashcard-box');
+  box.classList.toggle('flipped', state.flipped);
+  document.getElementById('fc-side').textContent = state.flipped ? 'RISPOSTA' : 'DOMANDA (clicca per girare)';
+  document.getElementById('fc-text').textContent = state.flipped ? fc.a : fc.q;
+  document.getElementById('fc-counter').textContent = (state.fcIdx + 1) + ' / ' + m.flashcards.length;
+}
+
+function flipCard() { state.flipped = !state.flipped; renderFlashcard(); }
+function prevCard() {
+  const len = MODULES[state.modIdx].flashcards.length;
+  state.fcIdx = (state.fcIdx - 1 + len) % len;
+  state.flipped = false;
+  renderFlashcard();
+}
+function nextCard() {
+  const len = MODULES[state.modIdx].flashcards.length;
+  state.fcIdx = (state.fcIdx + 1) % len;
+  state.flipped = false;
+  renderFlashcard();
+}
+
+function renderQuiz() {
+  const m = MODULES[state.modIdx];
+  const container = document.getElementById('panel-quiz');
+  container.innerHTML = m.quiz.map((q, qi) => `
+    <div class="quiz-q" id="qbox-${qi}">
+      <h4>${qi + 1}. ${q.q}</h4>
+      ${q.opts.map((o, oi) => `<button class="opt-btn" onclick="answerQuiz(${qi}, ${oi})">${o}</button>`).join('')}
+      <div class="quiz-expl hidden" id="qexpl-${qi}"><strong>Spiegazione:</strong> ${q.expl}</div>
+    </div>
+  `).join('');
+}
+
+function answerQuiz(qi, oi) {
+  const q = MODULES[state.modIdx].quiz[qi];
+  const box = document.getElementById('qbox-' + qi);
+  const btns = box.querySelectorAll('.opt-btn');
+  btns.forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === q.ans) b.classList.add('correct');
+    else if (idx === oi) b.classList.add('wrong');
+  });
+  document.getElementById('qexpl-' + qi).classList.remove('hidden');
+}
+
+function renderAll() {
+  const m = MODULES[state.modIdx];
+  document.getElementById('mod-kicker').textContent = 'Dispensa ' + m.id + ' di ' + MODULES.length;
+  document.getElementById('mod-title').textContent = m.title;
+  document.getElementById('mod-sub').textContent = m.sub;
+  document.getElementById('panel-dispensa').innerHTML = renderCards(m.dispensa) + `<div class="note-box"><strong>Nota per il dialogo orale:</strong> ${m.note}</div>`;
+  document.getElementById('panel-articoli').innerHTML = renderCards(m.articoli) + `<div class="note-box"><strong>Cosa notare nel testo:</strong> ${m.note}</div>`;
+  renderFlashcard();
+  renderQuiz();
+  renderDoneBtn();
+  renderNav();
+  updateProgress();
+  setTab(state.tab);
+}
+
+renderAll();
+</script>
+</body>
+</html>
