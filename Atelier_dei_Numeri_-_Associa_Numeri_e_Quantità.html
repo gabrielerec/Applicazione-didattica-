@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier dei Numeri – Quantità e Numeri</title>
+  <!-- Tailwind CSS per layout responsive pulito -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Font arrotondato e ad alta leggibilità senza dipendenze esterne */
+    :root {
+      --bg-paper: #FAF7F0;       /* Carta avorio/panna */
+      --card-bg: #FFFFFF;        /* Bianco pulito */
+      --ink-dark: #2F3437;       /* Testo morbido ad alto contrasto */
+      --ink-muted: #6B7280;      /* Testo secondario */
+      --sage: #6C9A8B;           /* Verde salvia */
+      --sage-light: #E8F1EE;
+      --terracotta: #D9825B;     /* Terracotta caldo */
+      --terracotta-light: #FBF0EA;
+      --ochre: #E3B25C;          /* Ocra morbido */
+      --ochre-light: #FCF5E6;
+      --slate-blue: #6D8EA0;     /* Blu carta da zucchero */
+      --slate-light: #EDF3F6;
+      --border-soft: #E5DFD3;    /* Bordo sabbia delicato */
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', 'Quicksand', 'Varela Round', ui-rounded, 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      /* Sottile trama a puntini impercettibile tipo foglio d'atelier */
+      background-image: radial-gradient(#DED7C8 0.9px, transparent 0.9px);
+      background-size: 24px 24px;
+    }
+
+    /* Transizioni morbide e tattili */
+    .atelier-card {
+      background-color: var(--card-bg);
+      border: 2px solid var(--border-soft);
+      box-shadow: 0 6px 20px rgba(47, 52, 55, 0.04);
+      border-radius: 24px;
+    }
+
+    .btn-pill {
+      transition: all 0.18s ease;
+      border: 2px solid var(--border-soft);
+      background-color: #FFFFFF;
+      color: var(--ink-dark);
+    }
+
+    .btn-pill:hover {
+      border-color: var(--sage);
+    }
+
+    .btn-pill.active {
+      background-color: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(108, 154, 139, 0.25);
+    }
+
+    /* Cornice da 10 (Ten-frame) in stile Montessori/Freinet */
+    .ten-frame {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(48px, 76px));
+      grid-template-rows: repeat(2, minmax(48px, 76px));
+      gap: 10px;
+      padding: 14px;
+      background-color: #F6F2E9;
+      border: 2px dashed #CFC6B4;
+      border-radius: 20px;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .five-frame {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(48px, 76px));
+      grid-template-rows: minmax(48px, 76px);
+      gap: 10px;
+      padding: 14px;
+      background-color: #F6F2E9;
+      border: 2px dashed #CFC6B4;
+      border-radius: 20px;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .frame-cell {
+      background-color: #FFFFFF;
+      border: 2px solid #E5DFD3;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Oggetto contabile cliccabile */
+    .countable-item {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      border-radius: 12px;
+      transition: transform 0.16s ease, background-color 0.2s ease, opacity 0.2s ease;
+      position: relative;
+    }
+
+    .countable-item:hover {
+      transform: scale(1.06);
+      background-color: rgba(108, 154, 139, 0.08);
+    }
+
+    .countable-item:active {
+      transform: scale(0.95);
+    }
+
+    .countable-item.counted {
+      background-color: var(--sage-light);
+      box-shadow: inset 0 0 0 2px var(--sage);
+    }
+
+    /* Badge del numero progressivo quando il bambino tocca un oggetto */
+    .count-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background-color: var(--sage);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      animation: popIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Opzioni grandi per la risposta */
+    .option-card {
+      background-color: #FFFFFF;
+      border: 3px solid var(--border-soft);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .option-card:hover:not(:disabled) {
+      border-color: var(--slate-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(109, 142, 160, 0.14);
+    }
+
+    .option-card:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .option-card.correct {
+      border-color: var(--sage);
+      background-color: var(--sage-light);
+      color: #2D5A4B;
+    }
+
+    .option-card.try-again {
+      border-color: var(--terracotta);
+      background-color: var(--terracotta-light);
+      color: #8A4627;
+    }
+
+    /* Mini oggetti dentro le carte opzione nella modalità "Numero -> Quantità" */
+    .mini-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      max-width: 170px;
+      margin: 0 auto;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeInSoft {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeInSoft 0.28s ease-out;
+    }
+
+    /* Adattamento celle ten-frame su schermi piccoli */
+    @media (max-width: 480px) {
+      .ten-frame, .five-frame {
+        grid-template-columns: repeat(5, minmax(42px, 56px));
+        gap: 6px;
+        padding: 10px;
+      }
+      .ten-frame {
+        grid-template-rows: repeat(2, minmax(42px, 56px));
+      }
+      .five-frame {
+        grid-template-rows: minmax(42px, 56px);
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-between p-4 sm:p-6">
+
+  <!-- Contenitore principale centrato, ideale per LIM, tablet e desktop -->
+  <div class="w-full max-w-3xl flex flex-col gap-5">
+
+    <!-- Intestazione discreta con titolo e barra di progresso -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-1">
+      <div class="flex items-center gap-3">
+        <!-- Piccola icona foglia/atelier in SVG inline -->
+        <div class="w-11 h-11 rounded-2xl bg-[#E8F1EE] border-2 border-[#C7DBD4] flex items-center justify-center shrink-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E7A6C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="8" r="2.5" fill="#6C9A8B" stroke="none"/>
+            <circle cx="16" cy="8" r="2.5" fill="#D9825B" stroke="none"/>
+            <circle cx="8" cy="16" r="2.5" fill="#E3B25C" stroke="none"/>
+            <circle cx="16" cy="16" r="2.5" fill="#6D8EA0" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#2F3437] leading-tight">
+            Atelier dei Numeri
+          </h1>
+          <p class="text-sm text-[#6B7280] font-medium">
+            Conta con calma e scopri le quantità
+          </p>
+        </div>
+      </div>
+
+      <!-- Contatore discreto esercizi svolti e barra di progresso -->
+      <div class="flex items-center gap-3 bg-white/80 border-2 border-[#E5DFD3] rounded-2xl px-4 py-2 self-start sm:self-auto">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#6B7280]">Svolti</span>
+        <span id="scoreCount" class="text-lg font-extrabold text-[#4E7A6C] min-w-[2ch] text-center">0</span>
+        <div class="w-20 h-2.5 bg-[#EFEAE0] rounded-full overflow-hidden" aria-label="Progresso sessione">
+          <div id="progressBar" class="h-full bg-[#6C9A8B] rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Barra controlli: Intervallo (1-5 / 1-10) e Modalità di gioco -->
+    <nav class="atelier-card p-3 sm:p-4 flex flex-col md:flex-row items-center justify-between gap-3" aria-label="Impostazioni attività">
+      <!-- Scelta intervallo -->
+      <div class="flex items-center gap-2 w-full md:w-auto justify-center">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#6B7280] mr-1 hidden sm:inline">Numeri:</span>
+        <button id="range5Btn" class="btn-pill px-4 py-2 rounded-xl font-bold text-sm sm:text-base cursor-pointer flex-1 sm:flex-none" data-range="5">
+          Fino a 5
+        </button>
+        <button id="range10Btn" class="btn-pill active px-4 py-2 rounded-xl font-bold text-sm sm:text-base cursor-pointer flex-1 sm:flex-none" data-range="10">
+          Fino a 10
+        </button>
+      </div>
+
+      <div class="hidden md:block w-[2px] h-7 bg-[#E5DFD3]"></div>
+
+      <!-- Scelta modalità -->
+      <div class="flex items-center gap-2 w-full md:w-auto justify-center">
+        <button id="modeQtyToNumBtn" class="btn-pill active px-4 py-2 rounded-xl font-bold text-sm sm:text-base cursor-pointer flex-1 sm:flex-none" data-mode="qtyToNum">
+          Quantità → Numero
+        </button>
+        <button id="modeNumToQtyBtn" class="btn-pill px-4 py-2 rounded-xl font-bold text-sm sm:text-base cursor-pointer flex-1 sm:flex-none" data-mode="numToQty">
+          Numero → Quantità
+        </button>
+      </div>
+    </nav>
+
+    <!-- Area principale di gioco -->
+    <main id="gameArea" class="atelier-card p-5 sm:p-8 flex flex-col items-center gap-6 min-h-[420px] justify-between fade-in">
+
+      <!-- Consegna chiara e leggibile -->
+      <div class="text-center w-full">
+        <h2 id="promptTitle" class="text-xl sm:text-2xl font-extrabold text-[#2F3437]">
+          Quanti oggetti vedi?
+        </h2>
+        <p id="promptHint" class="text-sm sm:text-base text-[#6B7280] mt-1 font-medium">
+          Tocca ogni oggetto per contarlo uno alla volta, poi scegli il numero.
+        </p>
+      </div>
+
+      <!-- Zona centrale dinamica (Cornice da 5/10 OPPURE Grande Numero) -->
+      <div id="stimulusContainer" class="w-full flex flex-col items-center justify-center gap-3">
+        <!-- Inserito via JS -->
+      </div>
+
+      <!-- Zona delle opzioni di risposta -->
+      <div id="optionsContainer" class="w-full grid gap-3 sm:gap-4 justify-center">
+        <!-- Inserito via JS -->
+      </div>
+
+      <!-- Zona Feedback formativo (non punitivo) + pulsante Avanti -->
+      <div id="feedbackArea" class="w-full min-h-[72px] flex flex-col sm:flex-row items-center justify-center gap-3 rounded-2xl px-4 py-3 transition-all duration-200 bg-[#FAF7F0] border-2 border-transparent">
+        <p id="feedbackText" class="text-base sm:text-lg font-bold text-[#6B7280] text-center">
+          Prenditi il tuo tempo per contare.
+        </p>
+        <button id="nextBtn" class="hidden px-6 py-3 rounded-2xl bg-[#6C9A8B] hover:bg-[#5B8779] text-white font-extrabold text-base shadow-sm transition-all cursor-pointer shrink-0">
+          Avanti →
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Piccolo piede pagina discreto con toggle audio vocale opzionale -->
+    <footer class="flex items-center justify-between px-2 text-xs text-[#6B7280]">
+      <span>Progettato per l'esplorazione calma e il conteggio uno-a-uno.</span>
+      <button id="voiceToggleBtn" class="flex items-center gap-1.5 font-bold text-[#4E7A6C] hover:underline cursor-pointer" title="Attiva o disattiva la voce che legge i numeri">
+        <span id="voiceIcon">🔊</span>
+        <span id="voiceLabel">Voce attiva</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    /**
+     * ATELIER DEI NUMERI
+     * Applicazione educativa in stile Freinet / Montessori per prima elementare.
+     * Supporta:
+     * - Intervallo 1–5 e 1–10
+     * - Modalità "Quantità → Numero" (con cornice da 5 o 10 e conteggio tattile 1-a-1)
+     * - Modalità "Numero → Quantità" (scelta del gruppo corrispondente al numero)
+     * - Sintesi vocale italiana opzionale (Web Speech API) per pronunciare i numeri durante il conteggio
+     */
+
+    // --- Stato globale dell'applicazione ---
+    const state = {
+      maxNumber: 10,          // 5 o 10
+      mode: 'qtyToNum',       // 'qtyToNum' oppure 'numToQty'
+      targetNumber: 1,        // Numero corretto dell'esercizio corrente
+      currentObjectType: null,// Tipo di icona SVG corrente
+      countedOrder: [],       // Indici degli oggetti già toccati (per badge 1, 2, 3...)
+      solved: false,          // True quando l'utente ha scelto la risposta corretta
+      totalSolved: 0,         // Contatore esercizi completati
+      lastTarget: null,       // Evita di ripetere lo stesso numero due volte di fila
+      voiceEnabled: true,     // Pronuncia vocale numeri (se supportata dal browser)
+      sessionGoal: 10         // Obiettivo visivo discreto per riempire la barra di progresso
+    };
+
+    // --- Set di icone SVG pulite, calde e geometriche/naturali (nessuna dipendenza esterna) ---
+    const OBJECT_TYPES = [
+      {
+        id: 'apple',
+        nameSingular: 'mela',
+        namePlural: 'mele',
+        svg: (size = 40) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 12 C24 7, 29 5, 31 5" stroke="#7A5B3E" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M25 11 C29 7, 35 8, 34 13 C31 14, 27 14, 25 11 Z" fill="#6C9A8B"/>
+            <circle cx="24" cy="27" r="14" fill="#D9825B"/>
+            <path d="M18 19 C15 22, 15 26, 16 29" stroke="#F6CBB8" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+          </svg>`
+      },
+      {
+        id: 'star',
+        nameSingular: 'stella',
+        namePlural: 'stelle',
+        svg: (size = 40) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 6 L29.2 16.8 L41 18.4 L32.4 26.6 L34.6 38.4 L24 32.8 L13.4 38.4 L15.6 26.6 L7 18.4 L18.8 16.8 Z"
+                  fill="#E3B25C" stroke="#C8953D" stroke-width="2" stroke-linejoin="round"/>
+          </svg>`
+      },
+      {
+        id: 'leaf',
+        nameSingular: 'foglia',
+        namePlural: 'foglie',
+        svg: (size = 40) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M10 38 C10 18, 26 10, 38 10 C38 24, 30 38, 10 38 Z" fill="#6C9A8B"/>
+            <path d="M12 36 L30 18" stroke="#E8F1EE" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`
+      },
+      {
+        id: 'dot',
+        nameSingular: 'pallino',
+        namePlural: 'pallini',
+        svg: (size = 40) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="15" fill="#6D8EA0"/>
+            <circle cx="19" cy="19" r="4" fill="#B6CDD9" opacity="0.7"/>
+          </svg>`
+      },
+      {
+        id: 'flower',
+        nameSingular: 'fiore',
+        namePlural: 'fiori',
+        svg: (size = 40) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="13" r="7" fill="#E39A8B"/>
+            <circle cx="35" cy="21" r="7" fill="#E39A8B"/>
+            <circle cx="31" cy="34" r="7" fill="#E39A8B"/>
+            <circle cx="17" cy="34" r="7" fill="#E39A8B"/>
+            <circle cx="13" cy="21" r="7" fill="#E39A8B"/>
+            <circle cx="24" cy="24" r="7.5" fill="#F2C864"/>
+          </svg>`
+      }
+    ];
+
+    // --- Riferimenti agli elementi DOM ---
+    const elRange5Btn = document.getElementById('range5Btn');
+    const elRange10Btn = document.getElementById('range10Btn');
+    const elModeQtyToNumBtn = document.getElementById('modeQtyToNumBtn');
+    const elModeNumToQtyBtn = document.getElementById('modeNumToQtyBtn');
+    const elPromptTitle = document.getElementById('promptTitle');
+    const elPromptHint = document.getElementById('promptHint');
+    const elStimulus = document.getElementById('stimulusContainer');
+    const elOptions = document.getElementById('optionsContainer');
+    const elFeedbackArea = document.getElementById('feedbackArea');
+    const elFeedbackText = document.getElementById('feedbackText');
+    const elNextBtn = document.getElementById('nextBtn');
+    const elScoreCount = document.getElementById('scoreCount');
+    const elProgressBar = document.getElementById('progressBar');
+    const elVoiceToggleBtn = document.getElementById('voiceToggleBtn');
+    const elVoiceIcon = document.getElementById('voiceIcon');
+    const elVoiceLabel = document.getElementById('voiceLabel');
+
+    // --- Funzioni di utilità ---
+
+    /**
+     * Pronuncia un testo breve in italiano usando la Web Speech API (se disponibile).
+     * Non blocca mai l'app se il browser non la supporta.
+     */
+    function speak(text) {
+      if (!state.voiceEnabled) return;
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'it-IT';
+        utterance.rate = 0.95; // Ritmo calmo adatto ai bambini
+        utterance.pitch = 1.05;
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        // Ignora silenziosamente eventuali restrizioni audio del browser
+      }
+    }
+
+    /** Restituisce un intero casuale tra min e max inclusi */
+    function randomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    /** Mescola un array (Fisher-Yates) */
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Genera 4 opzioni distinte (o 3-4) che includono sempre la risposta corretta,
+     * rimanendo nell'intervallo [1, maxNumber].
+     */
+    function generateOptions(target, maxNum) {
+      const options = new Set([target]);
+      const count = Math.min(4, maxNum);
+      while (options.size < count) {
+        options.add(randomInt(1, maxNum));
+      }
+      return shuffle([...options]);
+    }
+
+    /** Aggiorna il contatore esercizi e la barra di progresso discreta */
+    function updateProgressUI() {
+      elScoreCount.textContent = state.totalSolved;
+      const pct = Math.min(100, ((state.totalSolved % state.sessionGoal) / state.sessionGoal) * 100);
+      // Se ha appena completato un ciclo da 10, mostra la barra piena
+      elProgressBar.style.width = (state.totalSolved > 0 && state.totalSolved % state.sessionGoal === 0)
+        ? '100%'
+        : `${pct}%`;
+    }
+
+    /** Reimposta il box di feedback allo stato neutro */
+    function resetFeedback() {
+      elFeedbackArea.className = 'w-full min-h-[72px] flex flex-col sm:flex-row items-center justify-center gap-3 rounded-2xl px-4 py-3 transition-all duration-200 bg-[#FAF7F0] border-2 border-transparent';
+      elFeedbackText.className = 'text-base sm:text-lg font-bold text-[#6B7280] text-center';
+      elFeedbackText.textContent = state.mode === 'qtyToNum'
+        ? 'Prenditi il tuo tempo per contare.'
+        : 'Osserva bene i gruppi e scegli quello giusto.';
+      elNextBtn.classList.add('hidden');
+    }
+
+    // --- Costruzione di un nuovo esercizio ---
+    function newExercise() {
+      state.solved = false;
+      state.countedOrder = [];
+      resetFeedback();
+
+      // Sceglie un nuovo numero evitando la ripetizione immediata se possibile
+      let nextNum = randomInt(1, state.maxNumber);
+      if (state.maxNumber > 1 && nextNum === state.lastTarget) {
+        nextNum = randomInt(1, state.maxNumber);
+      }
+      state.targetNumber = nextNum;
+      state.lastTarget = nextNum;
+
+      // Sceglie un tipo di oggetto pulito e armonioso
+      state.currentObjectType = OBJECT_TYPES[randomInt(0, OBJECT_TYPES.length - 1)];
+
+      if (state.mode === 'qtyToNum') {
+        renderQtyToNum();
+      } else {
+        renderNumToQty();
+      }
+    }
+
+    /**
+     * MODALITÀ A: "Dalla quantità al numero"
+     * Mostra una cornice da 5 (o da 10) con gli oggetti ordinati.
+     * Ogni oggetto è cliccabile/toccabile per contarlo uno alla volta con badge progressivo.
+     */
+    function renderQtyToNum() {
+      const obj = state.currentObjectType;
+      const labelPlural = state.targetNumber === 1 ? obj.nameSingular : obj.namePlural;
+
+      elPromptTitle.textContent = `Quante ${obj.namePlural} ci sono?`;
+      if (obj.id === 'dot' || obj.id === 'flower') {
+        elPromptTitle.textContent = `Quanti ${obj.namePlural} ci sono?`;
+      }
+      elPromptHint.textContent = 'Tocca ogni figura per contarla una alla volta, poi scegli il numero.';
+
+      // Costruisce la cornice (5 caselle se intervallo 1-5, 10 caselle se 1-10)
+      const frameClass = state.maxNumber === 5 ? 'five-frame' : 'ten-frame';
+      const totalCells = state.maxNumber;
+
+      elStimulus.innerHTML = '';
+      const frame = document.createElement('div');
+      frame.className = `${frameClass} fade-in`;
+      frame.setAttribute('role', 'group');
+      frame.setAttribute('aria-label', `Cornice con ${state.targetNumber} ${labelPlural}`);
+
+      for (let i = 0; i < totalCells; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'frame-cell';
+
+        if (i < state.targetNumber) {
+          const itemBtn = document.createElement('button');
+          itemBtn.type = 'button';
+          itemBtn.className = 'countable-item';
+          itemBtn.setAttribute('aria-label', `Conta ${obj.nameSingular}`);
+          itemBtn.innerHTML = obj.svg(42);
+
+          // Gestione del tocco/clic per il conteggio uno-a-uno
+          itemBtn.addEventListener('click', () => handleItemTap(itemBtn, i));
+          cell.appendChild(itemBtn);
+        }
+
+        frame.appendChild(cell);
+      }
+
+      elStimulus.appendChild(frame);
+
+      // Piccolo pulsante discreto per azzerare il conteggio dei pallini se il bambino vuole ricontare
+      const resetCountBtn = document.createElement('button');
+      resetCountBtn.type = 'button';
+      resetCountBtn.className = 'text-xs font-bold text-[#6B7280] hover:text-[#4E7A6C] underline cursor-pointer mt-1';
+      resetCountBtn.textContent = 'Azzera i segni di conteggio';
+      resetCountBtn.addEventListener('click', () => {
+        state.countedOrder = [];
+        frame.querySelectorAll('.countable-item').forEach(btn => {
+          btn.classList.remove('counted');
+          const badge = btn.querySelector('.count-badge');
+          if (badge) badge.remove();
+        });
+      });
+      elStimulus.appendChild(resetCountBtn);
+
+      // Genera le 4 grandi opzioni numeriche
+      const options = generateOptions(state.targetNumber, state.maxNumber);
+      elOptions.innerHTML = '';
+      elOptions.className = 'w-full grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-xl mx-auto';
+
+      options.forEach(num => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-card py-5 px-4 text-4xl sm:text-5xl font-extrabold text-[#2F3437]';
+        btn.textContent = num;
+        btn.setAttribute('aria-label', `Risposta ${num}`);
+        btn.addEventListener('click', () => handleAnswer(btn, num));
+        elOptions.appendChild(btn);
+      });
+    }
+
+    /**
+     * Gestisce il clic su un singolo oggetto nella cornice per aiutare il conteggio 1-a-1.
+     */
+    function handleItemTap(btn, cellIndex) {
+      const existingPos = state.countedOrder.indexOf(cellIndex);
+
+      if (existingPos !== -1) {
+        // Se è già stato contato, ripete delicatamente il numero senza cancellarlo
+        speak(String(existingPos + 1));
+        return;
+      }
+
+      state.countedOrder.push(cellIndex);
+      const currentCount = state.countedOrder.length;
+
+      btn.classList.add('counted');
+      const badge = document.createElement('span');
+      badge.className = 'count-badge';
+      badge.textContent = currentCount;
+      btn.appendChild(badge);
+
+      speak(String(currentCount));
+    }
+
+    /**
+     * MODALITÀ B: "Dal numero alla quantità"
+     * Mostra un grande numero e chiede di scegliere il gruppo di oggetti corrispondente.
+     */
+    function renderNumToQty() {
+      const obj = state.currentObjectType;
+      elPromptTitle.textContent = 'Trova il gruppo con questo numero:';
+      elPromptHint.textContent = 'Osserva il numero grande qui sotto e scegli il riquadro giusto.';
+
+      // Grande cartellino numerico ispirato alle carte smerigliate / Freinet
+      elStimulus.innerHTML = '';
+      const numberCard = document.createElement('button');
+      numberCard.type = 'button';
+      numberCard.className = 'w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-[#EDF3F6] border-4 border-[#B8CDD9] flex items-center justify-center text-6xl sm:text-7xl font-extrabold text-[#2F3437] shadow-sm cursor-pointer hover:scale-105 transition-transform fade-in';
+      numberCard.textContent = state.targetNumber;
+      numberCard.setAttribute('aria-label', `Numero ${state.targetNumber}, tocca per ascoltare`);
+      numberCard.title = 'Tocca per ascoltare il numero';
+      numberCard.addEventListener('click', () => speak(String(state.targetNumber)));
+      elStimulus.appendChild(numberCard);
+
+      // Genera le opzioni di gruppi di oggetti
+      const options = generateOptions(state.targetNumber, state.maxNumber);
+      elOptions.innerHTML = '';
+      elOptions.className = 'w-full grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 max-w-2xl mx-auto';
+
+      options.forEach(qty => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'option-card p-4 sm:p-5 min-h-[112px] flex items-center justify-center';
+        card.setAttribute('aria-label', `Gruppo di ${qty} ${qty === 1 ? obj.nameSingular : obj.namePlural}`);
+
+        const grid = document.createElement('div');
+        grid.className = 'mini-grid';
+        const iconSize = qty > 6 ? 28 : 34;
+
+        for (let i = 0; i < qty; i++) {
+          const span = document.createElement('span');
+          span.innerHTML = obj.svg(iconSize);
+          grid.appendChild(span);
+        }
+
+        card.appendChild(grid);
+        card.addEventListener('click', () => handleAnswer(card, qty));
+        elOptions.appendChild(card);
+      });
+    }
+
+    /**
+     * Valuta la risposta scelta dal bambino con feedback formativo e mai punitivo.
+     */
+    function handleAnswer(selectedBtn, chosenValue) {
+      if (state.solved) return;
+
+      const obj = state.currentObjectType;
+      const word = state.targetNumber === 1 ? obj.nameSingular : obj.namePlural;
+
+      if (chosenValue === state.targetNumber) {
+        state.solved = true;
+        state.totalSolved += 1;
+        updateProgressUI();
+
+        selectedBtn.classList.remove('try-again');
+        selectedBtn.classList.add('correct');
+
+        // Disabilita tutte le opzioni per evitare clic accidentali dopo la risposta corretta
+        elOptions.querySelectorAll('.option-card').forEach(b => b.disabled = true);
+
+        const message = state.targetNumber === 1
+          ? `Esatto! C'è 1 ${word}.`
+          : `Esatto! Hai contato ${state.targetNumber} ${word}.`;
+
+        elFeedbackArea.className = 'w-full min-h-[72px] flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl px-5 py-3 transition-all duration-200 bg-[#E8F1EE] border-2 border-[#6C9A8B]';
+        elFeedbackText.className = 'text-base sm:text-lg font-extrabold text-[#2D5A4B] text-center sm:text-left';
+        elFeedbackText.textContent = message;
+        elNextBtn.classList.remove('hidden');
+
+        speak(`Esatto! ${state.targetNumber}`);
+      } else {
+        // Feedback gentile: permette al bambino di riprovare subito
+        selectedBtn.classList.add('try-again');
+
+        elFeedbackArea.className = 'w-full min-h-[72px] flex flex-col sm:flex-row items-center justify-center gap-3 rounded-2xl px-5 py-3 transition-all duration-200 bg-[#FBF0EA] border-2 border-[#D9825B]';
+        elFeedbackText.className = 'text-base sm:text-lg font-bold text-[#8A4627] text-center';
+        elFeedbackText.textContent = state.mode === 'qtyToNum'
+          ? 'Quasi! Riprova a contare toccando ogni oggetto uno alla volta.'
+          : 'Quasi! Riconta con calma gli oggetti dentro ogni riquadro.';
+      }
+    }
+
+    // --- Event Listeners per i controlli in alto ---
+    function setRange(range) {
+      state.maxNumber = range;
+      elRange5Btn.classList.toggle('active', range === 5);
+      elRange10Btn.classList.toggle('active', range === 10);
+      newExercise();
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      elModeQtyToNumBtn.classList.toggle('active', mode === 'qtyToNum');
+      elModeNumToQtyBtn.classList.toggle('active', mode === 'numToQty');
+      newExercise();
+    }
+
+    elRange5Btn.addEventListener('click', () => setRange(5));
+    elRange10Btn.addEventListener('click', () => setRange(10));
+    elModeQtyToNumBtn.addEventListener('click', () => setMode('qtyToNum'));
+    elModeNumToQtyBtn.addEventListener('click', () => setMode('numToQty'));
+    elNextBtn.addEventListener('click', newExercise);
+
+    // Attiva/disattiva la voce che legge i numeri
+    elVoiceToggleBtn.addEventListener('click', () => {
+      state.voiceEnabled = !state.voiceEnabled;
+      elVoiceIcon.textContent = state.voiceEnabled ? '🔊' : '🔇';
+      elVoiceLabel.textContent = state.voiceEnabled ? 'Voce attiva' : 'Voce disattivata';
+    });
+
+    // Avvio iniziale
+    window.addEventListener('DOMContentLoaded', () => {
+      updateProgressUI();
+      newExercise();
+    });
+  </script>
+</body>
+</html>
